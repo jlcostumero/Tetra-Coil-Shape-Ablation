@@ -1,0 +1,354 @@
+{
+  "P_target_W": 0.6697278267474509,
+  "F_NOM_Hz": 100000.0,
+  "config_B_min_clearance_mm": 10.025205626525544,
+  "H1": {
+    "Config_A_Oscuro": {
+      "n_grad_pts": 7147,
+      "air_fraction": 1.0,
+      "P_W": 0.6697278267474509,
+      "gradB_peak_mTm_sqrtW": 5.994789883811663,
+      "gradB_mean_mTm_sqrtW": 3.1585587017834116,
+      "B_cav_mean_uT_sqrtW": 72.56797262212501,
+      "B_cav_mean_uT": 59.38737947881897,
+      "B_cav_cv": 0.3430852892600151,
+      "focus_contrast": 160.41810330342975,
+      "R_ac_mean_mOhm": 83.71597834343136,
+      "R_ac_sum_mOhm": 669.7278267474509,
+      "copper": {
+        "n_coils": 8,
+        "wire_radius_mm": 0.95,
+        "total_length_m": 21.17513532155371,
+        "copper_mass_g": 537.9368398421159,
+        "r_min_mm": 43.57998618689267,
+        "r_max_mm": 109.92517925214483,
+        "bbox_vol_cm3": 7650.698627393252
+      },
+      "m_net_Am2": 0.00010494409042793526,
+      "desc": "Coaxial XY (4 UP + 4 DN)"
+    },
+    "Config_A_EnFase": {
+      "n_grad_pts": 7147,
+      "air_fraction": 1.0,
+      "P_W": 0.6697278267474509,
+      "gradB_peak_mTm_sqrtW": 7.7974581471082525,
+      "gradB_mean_mTm_sqrtW": 2.654993923438447,
+      "B_cav_mean_uT_sqrtW": 28.651998129793167,
+      "B_cav_mean_uT": 23.44790717278015,
+      "B_cav_cv": 0.5477686932614168,
+      "focus_contrast": 7.464515093413585,
+      "R_ac_mean_mOhm": 83.71597834343136,
+      "R_ac_sum_mOhm": 669.7278267474509,
+      "copper": {
+        "n_coils": 8,
+        "wire_radius_mm": 0.95,
+        "total_length_m": 21.17513532155371,
+        "copper_mass_g": 537.9368398421159,
+        "r_min_mm": 43.57998618689267,
+        "r_max_mm": 109.92517925214483,
+        "bbox_vol_cm3": 7650.698627393252
+      },
+      "m_net_Am2": 0.1818753542040072,
+      "desc": "Coaxial XY dipolar (+Z)"
+    },
+    "Config_B_Hedgehog": {
+      "n_grad_pts": 7147,
+      "air_fraction": 1.0,
+      "P_W": 0.6697278267474507,
+      "gradB_peak_mTm_sqrtW": 6.259472432834576,
+      "gradB_mean_mTm_sqrtW": 2.163142486279073,
+      "B_cav_mean_uT_sqrtW": 17.73623562701065,
+      "B_cav_mean_uT": 14.514785485214043,
+      "B_cav_cv": 0.6471015345979316,
+      "focus_contrast": 49.21713136913796,
+      "R_ac_mean_mOhm": 82.42674967360003,
+      "R_ac_sum_mOhm": 659.4139973888002,
+      "copper": {
+        "n_coils": 8,
+        "wire_radius_mm": 0.95,
+        "total_length_m": 21.175737637041845,
+        "copper_mass_g": 537.9521411700816,
+        "r_min_mm": 43.8348290463863,
+        "r_max_mm": 103.17124534378944,
+        "bbox_vol_cm3": 7018.9780764422
+      },
+      "m_net_Am2": 6.035228230398132e-17,
+      "desc": "Radial 8 afuera (Polywell)"
+    },
+    "Config_B_Alterno": {
+      "n_grad_pts": 7147,
+      "air_fraction": 1.0,
+      "P_W": 0.6697278267474507,
+      "gradB_peak_mTm_sqrtW": 8.615124296266472,
+      "gradB_mean_mTm_sqrtW": 5.1752522016198395,
+      "B_cav_mean_uT_sqrtW": 59.5395874193933,
+      "B_cav_mean_uT": 48.72535285641667,
+      "B_cav_cv": 0.5282970223029338,
+      "focus_contrast": 53.79578591252544,
+      "R_ac_mean_mOhm": 82.42674967360003,
+      "R_ac_sum_mOhm": 659.4139973888002,
+      "copper": {
+        "n_coils": 8,
+        "wire_radius_mm": 0.95,
+        "total_length_m": 21.175737637041845,
+        "copper_mass_g": 537.9521411700816,
+        "r_min_mm": 43.8348290463863,
+        "r_max_mm": 103.17124534378944,
+        "bbox_vol_cm3": 7018.9780764422
+      },
+      "m_net_Am2": 1.1335694594110565e-16,
+      "desc": "Radial 4 fuera + 4 dentro"
+    },
+    "Config_B_DipolarZ": {
+      "n_grad_pts": 7147,
+      "air_fraction": 1.0,
+      "P_W": 0.6697278267474507,
+      "gradB_peak_mTm_sqrtW": 7.150015468253308,
+      "gradB_mean_mTm_sqrtW": 2.3966411888507144,
+      "B_cav_mean_uT_sqrtW": 92.81391981344143,
+      "B_cav_mean_uT": 75.95603511730177,
+      "B_cav_cv": 0.18428058727510366,
+      "focus_contrast": 43.97322814507262,
+      "R_ac_mean_mOhm": 82.42674967360003,
+      "R_ac_sum_mOhm": 659.4139973888002,
+      "copper": {
+        "n_coils": 8,
+        "wire_radius_mm": 0.95,
+        "total_length_m": 21.175737637041845,
+        "copper_mass_g": 537.9521411700816,
+        "r_min_mm": 43.8348290463863,
+        "r_max_mm": 103.17124534378944,
+        "bbox_vol_cm3": 7018.9780764422
+      },
+      "m_net_Am2": 0.09166367845049608,
+      "desc": "Radial dipolar (+Z)"
+    },
+    "XYZ_igual_masa": {
+      "n_grad_pts": 7147,
+      "air_fraction": 1.0,
+      "P_W": 0.6697278267474509,
+      "gradB_peak_mTm_sqrtW": 3.7662801669185186,
+      "gradB_mean_mTm_sqrtW": 2.030452982207551,
+      "B_cav_mean_uT_sqrtW": 359.10418279131426,
+      "B_cav_mean_uT": 293.87973241182794,
+      "B_cav_cv": 0.055845242572887255,
+      "focus_contrast": 47.5145676300331,
+      "R_ac_mean_mOhm": 213.27627696608567,
+      "R_ac_sum_mOhm": 639.828830898257,
+      "copper": {
+        "n_coils": 3,
+        "wire_radius_mm": 0.95,
+        "total_length_m": 20.583867923198255,
+        "copper_mass_g": 522.9161794806564,
+        "r_min_mm": 60.02836017250512,
+        "r_max_mm": 67.70349492456059,
+        "bbox_vol_cm3": 1728.0
+      },
+      "m_net_Am2": 0.36028933899492915,
+      "desc": "Triaxial circular r=60 mm"
+    },
+    "AH6_activo_m0": {
+      "n_grad_pts": 7147,
+      "air_fraction": 1.0,
+      "P_W": 0.6697278267474513,
+      "gradB_peak_mTm_sqrtW": 5.3260792022861265,
+      "gradB_mean_mTm_sqrtW": 4.1764790505212455,
+      "B_cav_mean_uT_sqrtW": 96.31275924029526,
+      "B_cav_mean_uT": 78.81937685429654,
+      "B_cav_cv": 0.34367016197287326,
+      "focus_contrast": 16.382289726617408,
+      "R_ac_mean_mOhm": 106.49217889580916,
+      "R_ac_sum_mOhm": 638.953073374855,
+      "copper": {
+        "n_coils": 6,
+        "wire_radius_mm": 0.95,
+        "total_length_m": 20.55569401742232,
+        "copper_mass_g": 522.2004446525681,
+        "r_min_mm": 70.61740295422935,
+        "r_max_mm": 89.76022281612273,
+        "bbox_vol_cm3": 2380.339870208
+      },
+      "m_net_Am2": 5.517819821863548e-18,
+      "desc": "Anti-Helmholtz 6 bobinas"
+    },
+    "AH2_Z_m0": {
+      "n_grad_pts": 7147,
+      "air_fraction": 1.0,
+      "P_W": 0.6697278267474509,
+      "gradB_peak_mTm_sqrtW": 4.3442819652053775,
+      "gradB_mean_mTm_sqrtW": 3.4001997675745006,
+      "B_cav_mean_uT_sqrtW": 78.78004577227425,
+      "B_cav_mean_uT": 64.47114759563166,
+      "B_cav_cv": 0.33832146787015777,
+      "focus_contrast": 16.439717770122925,
+      "R_ac_mean_mOhm": 106.49217889580916,
+      "R_ac_sum_mOhm": 212.98435779161832,
+      "copper": {
+        "n_coils": 2,
+        "wire_radius_mm": 0.95,
+        "total_length_m": 6.851898005807439,
+        "copper_mass_g": 174.06681488418934,
+        "r_min_mm": 70.61740295422935,
+        "r_max_mm": 89.76022281612272,
+        "bbox_vol_cm3": 1922.6879999999999
+      },
+      "m_net_Am2": 8.534720567249318e-18,
+      "desc": "Par Anti-Helmholtz Z"
+    }
+  },
+  "H2": {
+    "B_far_nT": {
+      "5R": {
+        "Config_A_Oscuro": 1.5505249959788316,
+        "Config_A_EnFase": 200.81119795673703,
+        "Config_B_Hedgehog": 1.2000925350598617,
+        "Config_B_Alterno": 9.334790801807793,
+        "Config_B_DipolarZ": 101.57624439839637,
+        "XYZ_igual_masa": 397.2070768916158,
+        "AH6_activo_m0": 123.14243757547175,
+        "AH2_Z_m0": 100.5150578889961
+      },
+      "10R": {
+        "Config_A_Oscuro": 0.032608962649918964,
+        "Config_A_EnFase": 25.100737607885787,
+        "Config_B_Hedgehog": 0.02508299050769312,
+        "Config_B_Alterno": 0.2917853125003218,
+        "Config_B_DipolarZ": 12.656331618786163,
+        "XYZ_igual_masa": 49.68688163239228,
+        "AH6_activo_m0": 7.697459765319418,
+        "AH2_Z_m0": 6.284469866480049
+      }
+    },
+    "modes": {
+      "Config_A_Oscuro": {
+        "ref_dipolar": "Config_A_EnFase",
+        "decay_exp_5R_10R": 5.571344426489526,
+        "att5R_vs_own_dipolar_dB": 42.2461831018732,
+        "att10R_vs_own_dipolar_dB": 57.72699000944243,
+        "att5R_vs_XYZ_dB": 48.170764113500965,
+        "att5R_vs_AH6_act_dB": 37.99857948431675,
+        "att10R_vs_AH6_act_dB": 47.460208883757645,
+        "att5R_vs_AH2_dB": 36.23504710461391,
+        "mc_mech_elec": {
+          "Q_nominal": 41.23910442512665,
+          "ctrlI_5R_dB": {
+            "p05": 39.4181968363739,
+            "median": 41.26458959356563,
+            "p95": 42.01915059891826
+          },
+          "ctrlI_10R_dB": {
+            "p05": 41.68470777413743,
+            "median": 47.09308187157258,
+            "p95": 54.159489273132834
+          },
+          "openV_5R_dB": {
+            "p05": 12.27043738150738,
+            "median": 17.38968447709157,
+            "p95": 25.17154264944626
+          },
+          "openV_10R_dB": {
+            "p05": 12.306526867446943,
+            "median": 17.62264112372366,
+            "p95": 28.13099235387706
+          }
+        }
+      },
+      "Config_B_Hedgehog": {
+        "ref_dipolar": "Config_B_DipolarZ",
+        "decay_exp_5R_10R": 5.580292478183648,
+        "att5R_vs_own_dipolar_dB": 38.55154834418658,
+        "att10R_vs_own_dipolar_dB": 54.05857063607685,
+        "att5R_vs_XYZ_dB": 50.39604486490224,
+        "att5R_vs_AH6_act_dB": 40.22386023571802,
+        "att10R_vs_AH6_act_dB": 49.73936227441257,
+        "att5R_vs_AH2_dB": 38.46032785601519,
+        "mc_mech_elec": {
+          "Q_nominal": 41.89234235072159,
+          "ctrlI_5R_dB": {
+            "p05": 34.93207278980051,
+            "median": 36.80822411587386,
+            "p95": 37.95140779840179
+          },
+          "ctrlI_10R_dB": {
+            "p05": 36.9616961140092,
+            "median": 40.92145974392855,
+            "p95": 46.57424320998498
+          },
+          "openV_5R_dB": {
+            "p05": 5.848000841309408,
+            "median": 9.25428876735943,
+            "p95": 15.058027316929007
+          },
+          "openV_10R_dB": {
+            "p05": 5.892320163097923,
+            "median": 9.430984699293127,
+            "p95": 15.284770707012356
+          }
+        }
+      },
+      "Config_B_Alterno": {
+        "ref_dipolar": "Config_B_DipolarZ",
+        "decay_exp_5R_10R": 4.999638521424776,
+        "att5R_vs_own_dipolar_dB": 20.733751238463366,
+        "att10R_vs_own_dipolar_dB": 32.74488836864571,
+        "att5R_vs_XYZ_dB": 32.57824775917903,
+        "att5R_vs_AH6_act_dB": 22.406063129994806,
+        "att10R_vs_AH6_act_dB": 28.425680006981423,
+        "att5R_vs_AH2_dB": 20.642530750291975,
+        "mc_mech_elec": {
+          "Q_nominal": 41.89234235072159,
+          "ctrlI_5R_dB": {
+            "p05": 20.611249218765483,
+            "median": 20.69935884819389,
+            "p95": 20.766553179994844
+          },
+          "ctrlI_10R_dB": {
+            "p05": 31.29053519945965,
+            "median": 32.372373255307124,
+            "p95": 32.67508096180822
+          },
+          "openV_5R_dB": {
+            "p05": 4.862232666354056,
+            "median": 9.004741397342105,
+            "p95": 13.531167569252327
+          },
+          "openV_10R_dB": {
+            "p05": 4.9698375907187025,
+            "median": 9.414684374348294,
+            "p95": 15.323487248885394
+          }
+        }
+      }
+    }
+  },
+  "H3": {
+    "Config_A_to_O2": {
+      "pair_max_k": "N1_DN4 <-> N1_O2_UP4",
+      "k_ext_int_max": 0.09593384226529968,
+      "k_ext_ext_max": 0.009760058541668871,
+      "k_o2_o2_max": 0.00826584414551585,
+      "isolation_ratio": 9.829228160438468,
+      "L_ext_mean_uH": 5.494620648879314,
+      "coresonant_modes_spread_pct": 12.342895287496344,
+      "geom_dualband_df_pct": 149.07129307708644,
+      "eta_co_max": {
+        "R_0.10Ohm_pct": 47.214328672112664,
+        "R_0.25Ohm_pct": 40.34099393024694
+      }
+    },
+    "Config_B_to_O2": {
+      "pair_max_k": "N1_RAD_8_B <-> N1_O2_UP4",
+      "k_ext_int_max": 0.09656500390523842,
+      "k_ext_ext_max": 0.03992620704943372,
+      "k_o2_o2_max": 0.00826584414551585,
+      "isolation_ratio": 2.4185869643384525,
+      "L_ext_mean_uH": 5.495699151572049,
+      "coresonant_modes_spread_pct": 15.829189425697987,
+      "geom_dualband_df_pct": 149.0960089106598,
+      "eta_co_max": {
+        "R_0.10Ohm_pct": 50.30835010794964,
+        "R_0.25Ohm_pct": 44.14918703237441
+      }
+    }
+  }
+}
