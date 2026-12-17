@@ -1,0 +1,634 @@
+metadata:
+  study_id: TC-2026-02
+  slug: ablacion_forma
+  generated_by: studies/TC-2026-02_ablacion_forma/scripts/t010_bibliografia.py
+  verified_via: CrossRef API (https://api.crossref.org/works/<DOI>) via VPN 127.0.0.1:8888, 2026-12-16
+  total_doi_references: 55
+  parent_study: TC-2026-01 (10.5281/zenodo.25249330)
+notes: 'Bibliografia real del estudio TC-2026-02 (Fork A: ablacion de forma). Todos los DOIs verificados en vivo contra CrossRef API el 2026-12-16 (cero citas fantasma). Incluye referencias reutilizadas del SSOT bibliografico del padre TC-2026-01 (verificadas de nuevo hoy) y referencias nuevas especificas de la ablacion de forma.
+
+  '
+references:
+- key: kummer2010octomag
+  type: article
+  authors: M. P. Kummer and J. J. Abbott and E. B. Kratochvil and R. Borer and D. H. Yoon and B. J. Nelson
+  title: OctoMag - An Electromagnetic System for 5-DOF Wireless Micromanipulation
+  journal: IEEE Transactions on Robotics
+  volume: '26'
+  number: '6'
+  pages: 1006--1017
+  year: 2010
+  doi: 10.1109/tro.2010.2073030
+  pillar: arrays_multibobina
+  role: Array de 8 electroimanes hemisferico; rival SOTA radial (V2-B) y referencia de control 5-DOF
+  verified: true
+- key: kummer2010octomag_icra
+  type: paper-conference
+  authors: M. P. Kummer and J. J. Abbott and E. B. Kratochvil and R. Borer and D. H. Yoon and B. J. Nelson
+  title: OctoMag - An electromagnetic system for 5-DOF wireless micromanipulation
+  booktitle: 2010 IEEE International Conference on Robotics and Automation
+  pages: 1610--1616
+  year: 2010
+  doi: 10.1109/robot.2010.5509241
+  pillar: arrays_multibobina
+  role: Version de congreso del sistema OctoMag (8 bobinas)
+  verified: true
+- key: kratochvil2010octomag_demo
+  type: paper-conference
+  authors: E. B. Kratochvil and M. P. Kummer and J. J. Abbott and R. Borer and D. H. Yoon and B. J. Nelson
+  title: OctoMag - An electromagnetic system for 5-DOF wireless micromanipulation
+  booktitle: 2010 IEEE International Conference on Robotics and Automation
+  pages: 1080--1081
+  year: 2010
+  doi: 10.1109/robot.2010.5509857
+  pillar: arrays_multibobina
+  role: Demostracion experimenta del sistema OctoMag
+  verified: true
+- key: sikorski2017bigmag
+  type: paper-conference
+  authors: J. Sikorski and I. Dawson and A. Denasi and E. E. G. Hekman and S. Misra
+  title: Introducing BigMag - A novel system for 3D magnetic actuation of flexible surgical manipulators
+  booktitle: 2017 IEEE International Conference on Robotics and Automation (ICRA)
+  pages: 3594--3599
+  year: 2017
+  doi: 10.1109/icra.2017.7989413
+  pillar: arrays_multibobina
+  role: Plataforma de bobinas moviles; alternativa a arrays fijos de 8 bobinas
+  verified: true
+- key: sikorski2019bigmag_catheter
+  type: article
+  authors: J. Sikorski and A. Denasi and G. Bucchi and F. Scheggi and S. Misra
+  title: Vision-Based 3-D Control of Magnetically Actuated Catheter Using BigMag - An Array of Mobile Electromagnetic Coils
+  journal: IEEE/ASME Transactions on Mechatronics
+  volume: '24'
+  number: '2'
+  pages: 505--516
+  year: 2019
+  doi: 10.1109/tmech.2019.2893166
+  pillar: arrays_multibobina
+  role: Control visual 3-D con array BigMag de bobinas moviles
+  verified: true
+- key: nieves2019homogeneidad
+  type: article
+  authors: F. J. Nieves and A. Bayón and F. Gascón
+  title: Optimization of the magnetic field homogeneity of circular and conical coil pairs
+  journal: Review of Scientific Instruments
+  volume: '90'
+  number: '4'
+  year: 2019
+  doi: 10.1063/1.5079476
+  pillar: forma_bobina
+  role: Comparativa analitica de pares de bobinas circulares y conicas (base de V1-A)
+  verified: true
+- key: sattel2012mpi_coils
+  type: paper-conference
+  authors: T. F. Sattel and M. Erbe and T. M. Buzug
+  title: Optimization of Circular Current Distributions for Magnetic Field Generation in MPI - A Comparison of the Selection Field Coil and the Drive Field Coil Geometry
+  booktitle: Magnetic Particle Imaging (Springer Proceedings in Physics)
+  pages: 313--318
+  year: 2012
+  doi: 10.1007/978-3-642-24133-8_50
+  pillar: forma_bobina
+  role: Comparativa de geometrias de bobina circular (seleccion vs drive) en MPI
+  verified: true
+- key: liang2020multipole
+  type: article
+  authors: C. Liang and Z. Zhou and Y. Fang and C. Hu
+  title: A Quadra-Layered Multipole Moment Heating Film With Self-Cancellation of Magnetic Field
+  journal: IEEE Transactions on Magnetics
+  volume: '56'
+  number: '12'
+  pages: 1--11
+  year: 2020
+  doi: 10.1109/tmag.2020.3031253
+  pillar: autoapantallamiento
+  role: Cancelacion de momento multipolar en film calefactor; analogia del Modo Oscuro
+  verified: true
+- key: dowell1966
+  type: article
+  authors: P. L. Dowell
+  title: Effects of eddy currents in transformer windings
+  journal: Proceedings of the Institution of Electrical Engineers
+  volume: '113'
+  number: '8'
+  pages: '1387'
+  year: 1966
+  doi: 10.1049/piee.1966.0236
+  pillar: perdidas_AC
+  role: Modelo clasico de resistencia AC en devanados (base de R_AC)
+  verified: true
+- key: ferreira1989eddy_chapter
+  type: chapter
+  authors: J. A. Ferreira
+  title: Eddy Currents in Conductors
+  booktitle: Electromagnetic Modelling of Power Electronic Converters
+  pages: 49--65
+  year: 1989
+  doi: 10.1007/978-1-4757-2014-3_4
+  pillar: perdidas_AC
+  role: Capitulo de Ferreira sobre corrientes de Foucault; nucleo del modelo de proximidad de em_core
+  verified: true
+- key: ferreira1993conductive_losses
+  type: article
+  authors: J. A. Ferreira
+  title: Improved analytical modeling of conductive losses in magnetic components
+  journal: IEEE Transactions on Power Electronics
+  volume: '9'
+  number: '1'
+  pages: 127--131
+  year: 1993
+  doi: 10.1109/63.285503
+  pillar: perdidas_AC
+  role: Modelado analitico mejorado de perdidas conductivas (Dowell + Ferreira)
+  verified: true
+- key: smith2014skin
+  type: article
+  authors: G. P. Smith
+  title: A simple derivation for the skin effect in a round wire
+  journal: European Journal of Physics
+  volume: '35'
+  number: '2'
+  pages: '025002'
+  year: 2014
+  doi: 10.1088/0143-0807/35/2/025002
+  pillar: perdidas_AC
+  role: Derivacion del efecto piel en hilo circular (validacion de F_skin Bessel)
+  verified: true
+- key: miller1987inductance
+  type: article
+  authors: H. A. Miller
+  title: Inductance formula for a single-layer circular coil
+  journal: Proceedings of the IEEE
+  volume: '75'
+  number: '2'
+  pages: 256--257
+  year: 1987
+  doi: 10.1109/proc.1987.13724
+  pillar: inductancia_geometria
+  role: Formula cerrada de inductancia de espira circular simple (V1/V2)
+  verified: true
+- key: chan2000neumann
+  type: paper-conference
+  authors: Y. K. Chan
+  title: A simplified Neumann's formula for calculation of inductance of spiral coil
+  booktitle: 8th International Conference on Power Electronics and Variable Speed Drives
+  pages: 69--73
+  year: 2000
+  doi: 10.1049/cp:20000222
+  pillar: inductancia_geometria
+  role: Formula de Neumann simplificada para bobinas espirales
+  verified: true
+- key: rosa1908mutual
+  type: article
+  authors: E. B. Rosa and L. C. Cohen
+  title: The mutual inductance of two circular coaxial coils of rectangular section
+  journal: Bulletin of the Bureau of Standards
+  volume: '2'
+  number: '3'
+  pages: '359'
+  year: 1906
+  doi: 10.6028/bulletin.045
+  pillar: inductancia_geometria
+  role: Inductancia mutua de bobinas circulares coaxiales (Neumann regularizado)
+  verified: true
+- key: grover1922tables
+  type: article
+  authors: F. W. Grover
+  title: Tables for the calculation of the inductance of circular coils of rectangular cross section
+  journal: Scientific Papers of the Bureau of Standards
+  volume: '18'
+  pages: '451'
+  year: 1922
+  doi: 10.6028/nbsscipaper.088
+  pillar: inductancia_geometria
+  role: Tablas clasicas de inductancia de bobinas circulares
+  verified: true
+- key: ortner2020magpylib
+  type: article
+  authors: M. Ortner and J. Coliado Bandeira
+  title: Magpylib - A free Python package for magnetic field computation
+  journal: SoftwareX
+  volume: '11'
+  pages: '100466'
+  year: 2020
+  doi: 10.1016/j.softx.2020.100466
+  pillar: solver_validacion
+  role: Solver Biot-Savart analitico usado en toda la simulacion
+  verified: true
+- key: hanson2002biotsavart
+  type: article
+  authors: R. M. Hanson and S. A. Hirshman
+  title: Compact expressions for the Biot-Savart fields of a filamentary segment
+  journal: Physics of Plasmas
+  volume: '9'
+  number: '10'
+  pages: 4410--4412
+  year: 2002
+  doi: 10.1063/1.1507589
+  pillar: solver_validacion
+  role: Expresiones compactas del campo de Biot-Savart de segmento (validacion)
+  verified: true
+- key: elkhouly2016wpt_coil
+  type: paper-conference
+  authors: A. Elkhouly and Y. Yang and others
+  title: Transmitter coil design for resonant wireless power transfer
+  booktitle: 2016 IEEE PELS Workshop on Emerging Technologies - Wireless Power Transfer (WoW)
+  pages: 1--5
+  year: 2016
+  doi: 10.1109/wow.2016.7772056
+  pillar: aplicacion_wpt
+  role: Diseno de bobina transmisora para WPT resonante (aplicacion de la geometria ganadora)
+  verified: true
+- key: icnirp2010guidelines
+  type: article
+  authors: '{International Commission on Non-Ionizing Radiation Protection (ICNIRP)}'
+  title: Guidelines for Limiting Exposure to Time-Varying Electric and Magnetic Fields (1 Hz to 100 kHz)
+  journal: Health Physics
+  volume: '99'
+  number: '6'
+  pages: 818--836
+  year: 2010
+  doi: 10.1097/hp.0b013e3181f06c86
+  pillar: limites_normativos
+  role: Limites de exposicion a campos electricos y magneticos variables (1 Hz - 100 kHz)
+  verified: true
+- key: shamonina2002
+  type: article
+  authors: E. Shamonina and V. A. Kalinin and K. H. Ringhofer and L. Solymar
+  title: Magnetoinductive waves in one, two, and three dimensions
+  journal: Journal of Applied Physics
+  volume: '92'
+  number: '10'
+  pages: 6252--6261
+  year: 2002
+  doi: 10.1063/1.1510945
+  pillar: ondas_MI
+  role: Teoria analitica de ondas MI 1D/2D/3D en redes de lazos (contexto del escalado a 64)
+  verified: true
+- key: syms2006
+  type: article
+  authors: R. R. A. Syms and E. Shamonina and L. Solymar
+  title: Magneto-inductive waveguide devices
+  journal: IEE Proceedings - Microwaves, Antennas and Propagation
+  volume: '153'
+  number: '2'
+  pages: '111'
+  year: 2006
+  doi: 10.1049/ip-map:20050119
+  pillar: ondas_MI
+  role: Dispositivos de guia de onda MI
+  verified: true
+- key: shamonina2002el
+  type: article
+  authors: E. Shamonina and V. A. Kalinin and K. H. Ringhofer and L. Solymar
+  title: Magneto-inductive waveguide
+  journal: Electronics Letters
+  volume: '38'
+  number: '8'
+  pages: 371--373
+  year: 2002
+  doi: 10.1049/el:20020258
+  pillar: ondas_MI
+  role: Guia de onda MI experimental en cadena de lazos
+  verified: true
+- key: shamonina2004jpd
+  type: article
+  authors: E. Shamonina and L. Solymar
+  title: Magneto-inductive waves supported by metamaterial elements - components for a one-dimensional waveguide
+  journal: Journal of Physics D - Applied Physics
+  volume: '37'
+  number: '3'
+  pages: 362--367
+  year: 2004
+  doi: 10.1088/0022-3727/37/3/008
+  pillar: ondas_MI
+  role: Componentes de guia de onda 1D basada en ondas magnetoinductivas
+  verified: true
+- key: shamonina2012prb
+  type: article
+  authors: E. Shamonina
+  title: Magnetoinductive polaritons - Hybrid modes of metamaterials with interelement coupling
+  journal: Physical Review B
+  volume: '85'
+  number: '15'
+  pages: '155146'
+  year: 2012
+  doi: 10.1103/physrevb.85.155146
+  pillar: ondas_MI
+  role: Polaritones MI - modos hibridos en metamateriales
+  verified: true
+- key: solymar2009book
+  type: book
+  authors: L. Solymar and E. Shamonina
+  title: Waves in Metamaterials
+  publisher: Oxford University Press
+  year: 2009
+  doi: 10.1093/oso/9780199215331.001.0001
+  pillar: ondas_MI
+  role: Monografia de referencia sobre ondas en metamateriales
+  verified: true
+- key: kurs2007wpt
+  type: article
+  authors: A. Kurs and A. Karalis and R. Moffatt and J. D. Joannopoulos and M. Soljacic
+  title: Wireless Power Transfer via Strongly Coupled Magnetic Resonances
+  journal: Science
+  volume: '317'
+  number: '5834'
+  pages: '83'
+  year: 2007
+  doi: 10.1126/science.1143254
+  pillar: aplicacion_wpt
+  role: WPT resonante con acoplamiento magnetico fuerte (contexto de aplicacion)
+  verified: true
+- key: bi2021omni_wpt
+  type: article
+  authors: S. Bi and others
+  title: Self-Tuning Omnidirectional Wireless Power Transfer Using Double-Toroidal Helix
+  journal: IEEE Transactions on Industrial Electronics
+  year: 2021
+  doi: 10.1109/tie.2021.3097663
+  pillar: aplicacion_wpt
+  role: WPT omnidireccional autoajustable (aplicacion de arrays autoapantallados)
+  verified: true
+- key: jestie2022omni
+  type: article
+  authors: Xiaojie Dang and Prasad Jayathurathnage and Fu Liu and Shamsul Arefeen Al Mahmud and Constantin R. Simovski and Sergei A. Tretyakov
+  title: High-Efficiency Omnidirectional Wireless Power Transfer System
+  journal: IEEE Transactions on Dielectrics and Electrical Insulation
+  year: 2022
+  doi: 10.1109/jestie.2022.3155365
+  pillar: aplicacion_wpt
+  role: Sistema WPT omnidireccional de alta eficiencia
+  verified: true
+- key: wpt2016fractal
+  type: paper-conference
+  authors: Hiroki Ishikawa and Yoshihiko Kuwahara
+  title: Evaluation of a fractal loop for wireless power transmission
+  booktitle: 2016 IEEE Wireless Power Transfer Conference (WPTC)
+  year: 2016
+  doi: 10.1109/wpt.2016.7498810
+  pillar: aplicacion_wpt
+  role: Evaluacion de bucle fractal para transmision inalambrica de potencia
+  verified: true
+- key: tia2013ipt_2d
+  type: article
+  authors: Changbyung Park and Sungwoo Lee and Gyu-Hyeong Cho and Su-Yong Choi and Chun T. Rim
+  title: Two-Dimensional Inductive Power Transfer System for Mobile Robots Using Evenly Distributed Coils
+  journal: IEEE Transactions on Industry Applications
+  year: 2013
+  doi: 10.1109/tia.2013.2271604
+  pillar: aplicacion_wpt
+  role: IPT bidimensional con bobinas distribuidas uniformemente
+  verified: true
+- key: tmag2012spiral_array
+  type: article
+  authors: Uei-Ming Jow and Maysam Ghovanloo
+  title: Geometrical Design of a Scalable Overlapping Planar Spiral Coil Array to Generate Uniform Field
+  journal: IEEE Transactions on Magnetics
+  year: 2012
+  doi: 10.1109/tmag.2012.2235181
+  pillar: forma_bobina
+  role: Diseno geometrico de array de espiras planares superpuestas (campo uniforme)
+  verified: true
+- key: polywell2026
+  type: article
+  authors: Jaeyoung Park and Nicholas A. Krall and Giovanni Lapenta and Masayuki Ono
+  title: Polywell Revisited
+  journal: Journal of Fusion Energy
+  year: 2026
+  doi: 10.1007/s10894-026-00566-y
+  pillar: aplicacion_wpt
+  role: Poliedro de confinamiento inercial (contexto de geometrias polihedrales)
+  verified: true
+- key: fst1991mifec
+  type: article
+  authors: Robert W. Bussard
+  title: Some Physics Considerations of Magnetic Inertial-Electrostatic Confinement - A New Concept for Spherical Converging-Flow Fusion
+  journal: Fusion Science and Technology
+  year: 1991
+  doi: 10.13182/fst91-a29364
+  pillar: aplicacion_wpt
+  role: Consideraciones fisicas del confinamiento inercial-electrostatico magnetico
+  verified: true
+- key: plasma1995polywell
+  type: paper-conference
+  authors: J.F. Santarius and K.H. Simmons
+  title: Performance of Polywell inertial-electrostatic confinement for applications
+  booktitle: IEEE International Conference on Plasma Science
+  year: 1995
+  doi: 10.1109/plasma.1995.533472
+  pillar: aplicacion_wpt
+  role: Rendimiento del confinamiento Polywell para aplicaciones
+  verified: true
+- key: hyperthermia2014
+  type: article
+  authors: Silvio Dutz and Rudolf Hergt
+  title: Magnetic particle hyperthermia - a promising tumour therapy?
+  journal: Nanotechnology
+  volume: '25'
+  number: '45'
+  pages: '452001'
+  year: 2014
+  doi: 10.1088/0957-4484/25/45/452001
+  pillar: aplicacion_wpt
+  role: Hipertermia magnetica como aplicacion de campos compactos
+  verified: true
+- key: adfm2011hyperthermia
+  type: article
+  authors: Boubker Mehdaoui and Anca Meffre and Julian Carrey and Sébastien Lachaize and Lise-Marie Lacroix and Michel Gougeon and Bruno Chaudret and Marc Respaud
+  title: Optimal Size of Nanoparticles for Magnetic Hyperthermia - A Combined Theoretical and Experimental Study
+  journal: Advanced Functional Materials
+  year: 2011
+  doi: 10.1002/adfm.201101243
+  pillar: aplicacion_wpt
+  role: Tamano optimo de nanoparticulas para hipertermia magnetica
+  verified: true
+- key: addr2011nanomaterials
+  type: article
+  authors: Challa S.S.R. Kumar and Faruq Mohammad
+  title: Magnetic nanomaterials for hyperthermia-based therapy and controlled drug delivery
+  journal: Journal of Controlled Release
+  year: 2011
+  doi: 10.1016/j.addr.2011.03.008
+  pillar: aplicacion_wpt
+  role: Nanomateriales magneticos para terapia e liberacion controlada de farmaco
+  verified: true
+- key: octettruss2001
+  type: article
+  authors: V.S. Deshpande and N.A. Fleck and M.F. Ashby
+  title: Effective properties of the octet-truss lattice material
+  journal: Journal of the Mechanics and Physics of Solids
+  year: 2001
+  doi: 10.1016/s0022-5096(01)00010-2
+  pillar: forma_bobina
+  role: Propiedades efectivas del material reticular octet-truss (geometria IVM)
+  verified: true
+- key: ijsolstr2010octet
+  type: article
+  authors: Mostafa S.A. Elsayed and Damiano Pasini
+  title: Multiscale structural design of columns made of regular octet-truss lattice materials
+  journal: International Journal of Solids and Structures
+  year: 2010
+  doi: 10.1016/j.ijsolstr.2010.03.003
+  pillar: forma_bobina
+  role: Diseno estructural multiscale de columnas de reticula octet-truss
+  verified: true
+- key: mee2016fractal
+  type: article
+  authors: Snezana M. Djuric and Georges Dubourg
+  title: Fractal inductors on flexible plastic substrate fabricated by laser ablation
+  journal: Microelectronic Engineering
+  year: 2016
+  doi: 10.1016/j.mee.2016.10.008
+  pillar: forma_bobina
+  role: Inductores fractales en sustrato flexible por ablacion laser
+  verified: true
+- key: tmag2013fractal
+  type: article
+  authors: Nathan Lazarus and Christopher D. Meyer and Sarah S. Bedair
+  title: Fractal Inductors
+  journal: IEEE Transactions on Magnetics
+  year: 2013
+  doi: 10.1109/tmag.2013.2290510
+  pillar: forma_bobina
+  role: Inductores fractales (geometria de bobina alternativa)
+  verified: true
+- key: ieee8_2000fractal_antenna
+  type: article
+  authors: C.P. Baliarda and C.B. Borau and M.N. Rodero and J.R. Robert
+  title: An iterative model for fractal antennas - application to the Sierpinski gasket and other fractal geometries
+  journal: IEEE Transactions on Antennas and Propagation
+  year: 2000
+  doi: 10.1109/8.855489
+  pillar: forma_bobina
+  role: Modelo iterativo para antenas fractales (gasket de Sierpinski)
+  verified: true
+- key: pel2024toroidal
+  type: article
+  authors: Yuhu Zhao and Zhengfeng Ming and Binbin Han
+  title: Analytical modelling of high-frequency losses in toroidal inductors
+  journal: IET Power Electronics
+  year: 2024
+  doi: 10.1049/pel2.12493
+  pillar: perdidas_AC
+  role: Modelado analitico de perdidas de alta frecuencia en inductores toroidales
+  verified: true
+- key: massarini1997selfcap
+  type: article
+  authors: A. Massarini and M. K. Kazimierczuk
+  title: Self-capacitance of inductors
+  journal: IEEE Transactions on Power Electronics
+  volume: '12'
+  number: '4'
+  pages: 671--676
+  year: 1997
+  doi: 10.1109/63.602562
+  pillar: perdidas_AC
+  role: Auto-capacitancia de inductores (limite de frecuencia parásita MHz)
+  verified: true
+- key: rosa1908nist
+  type: article
+  authors: E. B. Rosa
+  title: The self and mutual-inductances of linear conductors
+  journal: Bulletin of the Bureau of Standards
+  volume: '4'
+  number: '2'
+  pages: 301--344
+  year: 1908
+  doi: 10.6028/bulletin.088
+  pillar: inductancia_geometria
+  role: Auto e inductancia mutua de conductores lineales (Neumann)
+  verified: true
+- key: li2016squid_helmholtz
+  type: article
+  authors: Hua Li and Shu-Lin Zhang and Chao-Xiang Zhang and Xiang-Yan Kong and Xiao-Ming Xie
+  title: An efficient calibration method for SQUID measurement system using three orthogonal Helmholtz coils
+  journal: Chinese Physics B
+  volume: '25'
+  number: '6'
+  pages: 068501
+  year: 2016
+  doi: 10.1088/1674-1056/25/6/068501
+  pillar: prior_art_triaxial
+  role: Linea base triaxial (3 bobinas Helmholtz ortogonales); patrón público establecido de comparacion
+  verified: true
+- key: yue2021triaxial_calib
+  type: article
+  authors: Liangguang Yue and Defu Cheng and Yi Wang and Mingchao Wang and Jing Zhao
+  title: A comprehensive calibration method for non-orthogonal error and scale factor error of triaxial coil systems
+  journal: Review of Scientific Instruments
+  volume: '92'
+  year: 2021
+  doi: 10.1063/5.0049784
+  pillar: prior_art_triaxial
+  role: Calibracion de sistemas de bobinas triaxiales (no ortogonalidad); contexto de la linea base XYZ
+  verified: true
+- key: murano1999three_helmholtz
+  type: paper-conference
+  authors: K. Murano and A. Shiokawa and Y. Kami
+  title: Three directional Helmholtz coils for a low frequency-magnetic-field immunity test
+  booktitle: 1999 International Symposium on Electromagnetic Compatibility
+  year: 1999
+  doi: 10.1109/elmagc.1999.801267
+  pillar: prior_art_triaxial
+  role: Bobinas Helmholtz tri-direccionales para ensayo de inmunidad de campo magnetico de baja frecuencia
+  verified: true
+- key: joos2015spherical_harvester
+  type: paper-conference
+  authors: Josef Joos and Oliver Paul
+  title: Spherical magnetic energy harvester with three orthogonal coils
+  booktitle: 2015 IEEE SENSORS
+  year: 2015
+  doi: 10.1109/icsens.2015.7370662
+  pillar: prior_art_triaxial
+  role: Cosechador de energia magnetica con 3 bobinas ortogonales (arquitectura triaxial)
+  verified: true
+- key: feng2026omni_bipolar
+  type: article
+  authors: Tianxu Feng and Yuxuan Xu and Jincheng Jiang and Ke Shi and Peiyue Wang and Jie Hou
+  title: An Omnidirectional Wireless Power Transfer System via Two Orthogonal Bipolar Coils and Targeting
+  journal: IEEE Transactions on Power Electronics
+  year: 2026
+  doi: 10.1109/tpel.2025.3628890
+  pillar: prior_art_triaxial
+  role: WPT omnidireccional con 2 bobinas bipolares ortogonales (familia triaxial/omnidireccional)
+  verified: true
+- key: li2025triangulated
+  type: article
+  authors: Yi Li and Yuan Feng and Yongxin Guo
+  title: Triangulated Transmitter Coils With High Design Freedom for Free-Positioning and Omnidirectional Wireless Power Transfer
+  journal: IEEE Transactions on Power Electronics
+  year: 2025
+  doi: 10.1109/tpel.2024.3480319
+  pillar: prior_art_triaxial
+  role: Bobinas transmisores trianguladas para WPT de posicionamiento libre y omnidireccional
+  verified: true
+- key: li2024selfdecoupled
+  type: article
+  authors: Yi Li and Yuan Feng and Yongxin Guo
+  title: Free-Positioning and Omnidirectional Wireless Power Transfer Using Self-Decoupled Planar Transmitter Coils
+  journal: IEEE Transactions on Industrial Electronics
+  year: 2024
+  doi: 10.1109/tie.2023.3308129
+  pillar: prior_art_triaxial
+  role: WPT omnidireccional con bobinas planas auto-desacopladas (familia triaxial/omnidireccional)
+  verified: true
+- key: wolfram2007stella
+  type: misc
+  authors: '{Wolfram Demonstrations Project}'
+  title: Stella Octangula
+  year: 2007
+  doi: 10.3840/07002398
+  pillar: geometria_stella
+  role: Geometria stella octangula (poliedro compuesto); referencia geometrica del armazon, no de bobinado
+  verified: true
+- key: ericsson2002stella
+  type: article
+  authors: '{Ericsson}'
+  title: Separability and the stella octangula
+  journal: Physics Letters A
+  year: 2002
+  doi: 10.1016/s0375-9601(02)00181-0
+  pillar: geometria_stella
+  role: Separabilidad y stella octangula; contexto geometrico del armazon tetraedrico-octaédrico
+  verified: true

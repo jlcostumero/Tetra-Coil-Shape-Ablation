@@ -1,0 +1,20 @@
+{
+  "title": "Effect of Winding Geometry on Far-Field Self-Shielding in a Stella Octangula Coil Array: Compact Circular Solenoids vs. Pyramidal Windings",
+  "upload_type": "publication",
+  "publication_type": "article",
+  "description": "Controlled ablation of the conductor shape in an eight-coil Stella Octangula array at equal dissipated power (100 kHz): pyramid, conical, circular solenoid and radial hedgehog variants plus triaxial Helmholtz and anti-Helmholtz baselines, with gradient audit, pitch sweep and Monte Carlo robustness.",
+  "creators": [
+    {
+      "name": "Costumero Burgos, José Luis",
+      "orcid": "0009-0009-6913-6954",
+      "affiliation": "Independent researcher"
+    }
+  ],
+  "license": "CC-BY-4.0",
+  "keywords": ["coil geometry ablation", "magnetic field attenuation", "gradient control", "Monte Carlo", "Stella Octangula"],
+  "related_identifiers": [
+    {"identifier": "10.5281/zenodo.25249330", "relation": "isDerivedFrom", "scheme": "doi"}
+  ],
+  "grants": [],
+  "notes": "Fork A del estudio padre TC-2026-01 (AIRR.SCIENCE ARR-2026-4R82ZJE6HS99GR3K)."
+}
