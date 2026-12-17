@@ -1,0 +1,97 @@
+{
+  "manifest_version": "1.0-tc2026-02",
+  "study_id": "TC-2026-02",
+  "generated_at_utc": "2026-12-17T16:58:16Z",
+  "git_head_at_generation": "c8d3dfd2e8a5b958c148e271abd4c05ddaca2d53",
+  "environment": {
+    "python": "3.12.3",
+    "platform": "Linux-7.0.0-44-generic-x86_64-with-glibc2.39"
+  },
+  "total_files_hashed": 21,
+  "files": {
+    "kb/sources_and_references.yaml": {
+      "sha256": "63c6e64526061c6d402127374aa3ee2014925d0f2ed975974949d2d49592f1c7",
+      "size_bytes": 23731
+    },
+    "publication/figures/fig_t020_auditoria_gradiente_dmin.png": {
+      "sha256": "e9a7e8e07225773f417051a172c0d9ab10a0a0fe8ea82a717b2da27414998313",
+      "size_bytes": 45967
+    },
+    "publication/figures/fig_t020_barrido_paso.png": {
+      "sha256": "fa89ebb53873028b6b240c1b2d2bea3efd0558614fa5b575c480c4d8c7bae312",
+      "size_bytes": 196204
+    },
+    "publication/figures/fig_t020_campos_y_senoides.png": {
+      "sha256": "d01257a7876b410f126b20c8c7f4c66ccd72f844a6ed67149b2322f631a13074",
+      "size_bytes": 941494
+    },
+    "publication/figures/fig_t020_comparativa_principal.png": {
+      "sha256": "d534c8712c585554ce84889809d21230b8bc3b054a361daf9f9b8d5aa289884a",
+      "size_bytes": 259735
+    },
+    "publication/figures/fig_t020_geometrias_3d.png": {
+      "sha256": "e65f1764bc6bc7dd04485f84ef62d9496fe78ab2fb17c7ce17862024b78cf7b4",
+      "size_bytes": 426993
+    },
+    "publication/figures/fig_t020_montecarlo.png": {
+      "sha256": "3e8bdf260ee6a7c8e9efae54fd8727ee64302941afb42ab8a9a20dc125ee6318",
+      "size_bytes": 196147
+    },
+    "publication/figures/fig_t020_planos_ortogonales.png": {
+      "sha256": "924a06cc374e46ff3ae5b4328f42020e87aade0cba466d2bd7b0d13bd4136ed9",
+      "size_bytes": 1265153
+    },
+    "publication/figures/fig_t020_radial_decay.png": {
+      "sha256": "c937eb2f8dda1b6c775048101a77422a2a712e12b9fccc236c771451b9fb4ec2",
+      "size_bytes": 177404
+    },
+    "publication/metrics_macros.tex": {
+      "sha256": "2eba7cbe41b1f458c8fe685b46681013d03ff57f3bf0193e07df47e4e2f0a4a7",
+      "size_bytes": 6394
+    },
+    "publication/paper_tc202602.pdf": {
+      "sha256": "3c6861f70d189a95b4d3dac4332ce20196f591176b8bbe44061df54e54e95f3f",
+      "size_bytes": 3359970
+    },
+    "publication/paper_tc202602.tex": {
+      "sha256": "779f680461bcfac8f86862507424c685fa3816ec4e46de30e46acadd9569b37c",
+      "size_bytes": 42638
+    },
+    "publication/references.bib": {
+      "sha256": "359c576d7676bd3bee2d6f31492303fbc623523ed2bf3e48dbd945435afde4e4",
+      "size_bytes": 19051
+    },
+    "publication/summary_metrics.json": {
+      "sha256": "f550cb503fee8540961987a72067dc2ccb8f41867c1ef66ac1329c9ab9b940db",
+      "size_bytes": 20881
+    },
+    "salidas/t020_comparativa.csv": {
+      "sha256": "f74d527ad2e0ec2a35bb606c90c9ef5356924dcf432d4a1a8047ee7574ca829c",
+      "size_bytes": 1007
+    },
+    "scripts/piloto_ablacion_forma.py": {
+      "sha256": "1accd801354ccad201e6a010571210045bfa54defe7586710d0ef3664fd87318",
+      "size_bytes": 25258
+    },
+    "scripts/t010_bibliografia.py": {
+      "sha256": "4d6e2a77e3f5b05d597c8c53ab58c5d7cec9adeb650c1aa8e29fcdde97cda456",
+      "size_bytes": 3756
+    },
+    "scripts/t020_completo.py": {
+      "sha256": "b30bee43f36fec9bfeb614a085b0e865a571385684b1903e477057ef17777af0",
+      "size_bytes": 46567
+    },
+    "scripts/t199_figs_extras.py": {
+      "sha256": "64e670e0eeed34c54e86a2800dd796a3483e31360c3c76b888eb90ac561f2de9",
+      "size_bytes": 12898
+    },
+    "scripts/t199_planos_ortogonales.py": {
+      "sha256": "f0bd979ac21f67109fb39edfbfc095682742a7862f880a2ae2adfa7a7917061a",
+      "size_bytes": 5768
+    },
+    "tests/test_circular_coils.py": {
+      "sha256": "adbd17e995f31b52aa95872f9d461a8f37e1f6543885a603ed30e40b45985fb1",
+      "size_bytes": 5392
+    }
+  }
+}

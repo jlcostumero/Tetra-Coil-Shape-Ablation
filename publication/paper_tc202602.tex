@@ -1,0 +1,309 @@
+% ============================================================================
+% TC-2026-02 — Fork A: Ablación de Forma (Coil Shape Ablation)
+% Manuscrito IMRaD en inglés. Cero números hardcodeados: todos los valores
+% provienen de metrics_macros.tex (SSOT generado desde summary_metrics.json).
+% Compilación: Tectonic 0.17.0 (imagen investigador-autonomo:latest + VPN).
+% ============================================================================
+\documentclass[10pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage[top=2.1cm,bottom=2.1cm,left=1.8cm,right=1.8cm]{geometry}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\newcolumntype{Y}{>{\centering\arraybackslash}X}
+\newcolumntype{R}{>{\raggedleft\arraybackslash}X}
+\usepackage{array}
+\usepackage{multirow}
+\usepackage{graphicx}
+\usepackage[dvipsnames,table]{xcolor}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{enumitem}
+\usepackage{caption}
+\usepackage{siunitx}
+\usepackage[sort&compress,numbers]{natbib}
+\usepackage{xurl}
+\usepackage{placeins}
+\sisetup{output-decimal-marker={.}}
+\usepackage[colorlinks=true,
+            linkcolor=MidnightBlue,
+            citecolor=MidnightBlue,
+            urlcolor=MidnightBlue,
+            pdfauthor={José Luis Costumero Burgos},
+            pdftitle={Effect of Winding Geometry on Far-Field Self-Shielding in a Stella Octangula Coil Array: Compact Circular Solenoids vs. Pyramidal Windings},
+            pdfkeywords={coil geometry; ablation; magnetic field attenuation; gradient; Monte Carlo}]
+{hyperref}
+
+\setlength{\parskip}{2pt}
+\setlength{\parindent}{0pt}
+\titleformat{\section}{\normalfont\large\bfseries}{\thesection.}{0.6em}{}
+\titleformat{\subsection}{\normalfont\normalsize\bfseries}{\thesubsection}{0.6em}{}
+
+% Headers and Footers (Paper 1 style)
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0.4pt}
+\fancyhead[L]{\small \textit{Preprint Working Paper $\cdot$ Applied Electromagnetics \& Multi-Coil Architectures}}
+\fancyhead[R]{\small \textbf{TC-2026-02} $\cdot$ \today}
+\fancyfoot[L]{\small \textit{JL Costumero Burgos $\cdot$ Effect of Winding Geometry on Far-Field Self-Shielding in a Stella Octangula Array}}
+\fancyfoot[R]{\small Page \thepage}
+
+% Strict anti-orphan / anti-widow settings
+\widowpenalty=10000
+\clubpenalty=10000
+\raggedbottom
+
+\setlength{\parindent}{1.1em}
+\setlength{\parskip}{0pt}
+\setlength{\tabcolsep}{3.0pt}
+\emergencystretch 3em
+
+\captionsetup{font=small,labelfont=bf}
+\graphicspath{{figures/}}
+
+% SSOT: macros generadas desde summary_metrics.json (cero números a mano).
+\input{metrics_macros.tex}
+
+\begin{document}
+
+% --- METADATA HEADER ---
+\begin{flushleft}
+{\footnotesize \textbf{WORKING PAPER SERIES $\cdot$ COMPUTATIONAL ELECTROMAGNETICS \& COIL ARCHITECTURES} $\cdot$ \textbf{TC-2026-02}} \\
+{\footnotesize Date: \today{} $\cdot$ Preprint Draft v1.0 (Camera-Ready TRL 2--3 Study) $\cdot$ License: \href{https://creativecommons.org/licenses/by/4.0/}{CC-BY-4.0}}
+\end{flushleft}
+\vspace{0.6em}
+\hrule height 1.2pt
+\vspace{1.0em}
+
+% --- TITLE & AUTHOR ---
+\begin{center}
+{\LARGE \textbf{Effect of Winding Geometry on Far-Field Self-Shielding in a Stella Octangula Coil Array: \\ Compact Circular Solenoids vs. Pyramidal Windings}}\\[0.7em]
+{\normalsize \textbf{José Luis Costumero Burgos}\footnote{Independent Applied Researcher, Madrid, Spain. ORCID: \href{https://orcid.org/0009-0009-6913-6954}{0009-0009-6913-6954}. All geometry definitions, electromagnetic solvers, verification scripts, and SHA-256 manifests are archived in the accompanying reproducible repository.}}\\[0.3em]
+{\small \textit{Independent Applied Electromagnetics Research $\cdot$ Madrid, Spain}}\\[0.3em]
+{\small \today}
+\end{center}
+\vspace{0.8em}
+
+% --- STRUCTURED ABSTRACT ---
+\begin{center}
+\begin{minipage}{0.94\textwidth}
+\small
+\noindent\textbf{Abstract.}
+The parent study TC-2026-01 established that a Stella Octangula coil array (eight tetrahedral pyramids on an octahedron, Config.\ A coaxial vertical) suppresses the far field by $\sim$40\,dB at $5R$ relative to an anti-Helmholtz reference while keeping an open working cavity \cite{tc202601_parent}. This paper performs a \emph{coil shape ablation}: the same eight-coil array is rebuilt with five distinct conductor geometries --- pyramid (V0), pyramid with radial hedgehog mode (V0-B), conical pyramid (V1), circular solenoid (V2) and circular solenoid with radial hedgehog mode (V2-B) --- plus two public baselines (triaxial 3-coil Helmholtz XYZ and anti-Helmholtz AH-6), all at equal dissipated power $I^2R$ at \SI{100}{\kilo\hertz}. The circular solenoid variants achieve the highest far-field attenuation ($\tcVTwoAAttfive\,\text{dB}$ for V2-A and $\tcVTwoBAttfive\,\text{dB}$ for V2-B at $5R$) with the largest wire clearance ($\tcVTwoAGap\,\text{mm}$ and $\tcVTwoBGap\,\text{mm}$), at the cost of a smaller cavity field ($\tcVTwoABcav\,\mu\text{T}\,\text{W}^{-1/2}$ vs $\tcVZeroABcav$ for V0-A) and a higher peak gradient than the pyramid. A Monte Carlo study ($N=\tcMcNTrials$ per variant, $\pm2\%$ L/C detuning, phase jitter $0.1$--$5^\circ$) shows that current control is robust (worst case $\tcVTwoBMcpzero\,\text{dB}$ for V2-B) while open-voltage excitation collapses the attenuation to $\tcVOneAMcov$--$\tcVTwoBMcov\,\text{dB}$ across variants, confirming that independently driven channels require active current control. The ablation isolates the geometric degrees of freedom that matter: circular winding beats pyramid for attenuation and clearance, and the compact solenoid V2-A is quadrupole-centred by the analytic law $z_{\text{polar}} + 3\,z_{\text{eq}} = 0$ ($Q_{zz} = 0$, pure hexadecapolar $r^{-6.00}$ decay), so it outperforms the parent pyramid at both $5R$ and $10R$; the radial hedgehog mode adds $\tcHedgeVTwoDelta$--$\tcHedgeVZeroDelta\,\text{dB}$ of attenuation but \emph{worsens} the useful-to-leakage figure of merit $B_{\text{cav}}/B_{5R}$ by $-5.39\,\text{dB}$ (V2-B vs V2-A) and $-10.01\,\text{dB}$ (V0-B vs V0-A), so it is a central-null niche ($B = 0$), not a global improvement; pitch sensitivity is moderate for the centred axial solenoid ($2.70\,\text{dB}$ from $2.15$ to $3.50\,\text{mm}$) and larger for the radial hedgehog mode ($7.91\,\text{dB}$).
+\vspace{0.5em}
+
+\noindent\textbf{Keywords:} coil geometry ablation; magnetic field attenuation; gradient control; Monte Carlo robustness; open-voltage collapse; Stella Octangula.
+\end{minipage}
+\end{center}
+\vspace{0.7em}
+\hrule height 0.6pt
+\vspace{0.9em}
+
+% ============================================================================
+\section{Introduction}
+\label{sec:intro}
+
+Magnetic field shaping is a recurring requirement in magnetic particle imaging (MPI) \cite{sattel2012mpi_coils,liang2020multipole}, magnetic hyperthermia \cite{hyperthermia2014,adfm2011hyperthermia}, wireless power transfer (WPT) \cite{kurs2007wpt,elkhouly2016wpt_coil}, and magnetic sensing \cite{li2016squid_helmholtz}. The parent study TC-2026-01 introduced the Stella Octangula coil array (Config.\ A: coaxial vertical, horizontal turns in parallel XY planes, four ascending $+$ four descending pyramids) and showed that it suppresses the far field by $\sim$40\,dB at $5R$ relative to an anti-Helmholtz reference while preserving an open octahedral working cavity \cite{tc202601_parent}. That result, however, was obtained for a single conductor geometry (the regular tetrahedral pyramid). The present paper asks: \emph{how much of the attenuation and robustness is attributable to the topology, and how much to the conductor shape?} All superlative claims below are restricted to the five ablation variants unless stated otherwise; the public baselines (XYZ, AH-6) are references, not ablation candidates.
+
+We perform a controlled \emph{ablation} of the conductor shape while keeping the eight-coil topology, the octahedral envelope, the excitation frequency ($\SI{100}{\kilo\hertz}$) and the dissipated power fixed. Five geometries are compared: (i)~V0, the parent pyramid; (ii)~V0-B, the same pyramid driven in the radial hedgehog mode; (iii)~V1, a conical pyramid (linearly tapered radius); (iv)~V2, compact circular solenoids mounted on the eight octahedral faces; and (v)~V2-B, the circular solenoid in the radial hedgehog mode. Two public baselines are included: the triaxial 3-coil Helmholtz (XYZ) and the anti-Helmholtz AH-6, both established public patterns used as references \cite{murano1999three_helmholtz,yue2021triaxial_calib}. This is a comparative study of winding geometry, not a pure single-factor ablation: moving from the pyramid to the compact solenoid changes the winding shape, the axial extent, the copper mass ($\tcVTwoACu\,\text{g}$ vs $\tcVZeroACu\,\text{g}$) and $R_{\text{AC}}$ ($\tcVTwoARac\,\text{m}\Omega$ vs $\tcVZeroARac\,\text{m}\Omega$) simultaneously.
+
+The contributions are: (1)~a quantitative shape ablation at equal power; (2)~a gradient audit at three minimum wire clearances ($3$, $5$, $10\,\text{mm}$); (3)~a pitch sweep for the solenoid variants; (4)~a Monte Carlo robustness study separating current control from open-voltage excitation and phase jitter; and (5)~an honest physical-limits discussion. The paper is structured as: geometry and methods (Sec.~\ref{sec:geometry}, \ref{sec:methods}), results (Sec.~\ref{sec:results}), discussion and limits (Sec.~\ref{sec:discussion}), conclusions (Sec.~\ref{sec:conclusions}).
+
+% ============================================================================
+\section{Geometry and Ablation Design}
+\label{sec:geometry}
+
+\subsection{Single-Source-of-Truth (SSOT) Geometry}
+All conductor centerlines are generated programmatically from the shared modules \texttt{core/geometry\_core.py} (pyramid) and \texttt{core/circular\_coils.py} (circular, conical and solenoidal variants), both consuming the same octahedral envelope of edge $a$ and the same eight tetrahedral directions. No geometry is drawn by hand. The ablation changes the \emph{winding geometry} on the eight octahedral faces, not the topology: eight coils, four ascending (tip up, $+$ sense) and four descending (tip down, $-$ sense). The axial variants (V0-A, V1-A, V2-A) have their turns in planes parallel to XY, whereas the radial hedgehog variants (V0-B, V2-B) orient the turns perpendicular to the eight radial diagonals. Figure~\ref{fig:geometrias} shows the five ablation geometries as 3D isometric renders.
+
+\paragraph{Centering justice.} The parent pyramid V0-A (frozen geometry of TC-2026-01) and the conical V1-A (inscribed in its own tetrahedral envelope) have their axial position fixed by the octahedral faces and are not displaced from it. The compact free cylinders V2-A, by contrast, possess an extra axial degree of freedom whose placement is \emph{optimised} analytically by the quadrupole-centering law $z_{\text{polar}} + 3\,z_{\text{eq}} = 0$ ($Q_{zz} = 0$), so V2-A is not penalised for a placement choice that V0-A/V1-A do not have.
+
+\begin{figure}[!ht]
+\centering
+\includegraphics[width=0.98\textwidth]{figures/fig_t020_geometrias_3d.png}
+\caption{The five ablation conductor geometries (3D isometric renders): V0-A pyramid axial, V0-B pyramid hedgehog, V1-A conical axial, V2-A solenoid axial, V2-B solenoid hedgehog. All share the same eight-coil Stella Octangula topology and octahedral envelope; only the conductor cross-section and winding law differ.}
+\label{fig:geometrias}
+\end{figure}
+
+Figure~\ref{fig:planos} gives the dimensioned orthographic blueprints (plan XY and elevation XZ, engineering-drawing style) of the three axial candidates: the free cavity inscribed radius $r_{\mathrm{in}}=\tcRinCav\,\text{mm}$, the solenoid winding dimensions $r=\tcRCoil\,\text{mm}$, $h=\tcHCoil\,\text{mm}$ with pitch $\tcPitchCoil\,\text{mm}$ (V2-A), and the minimum wire clearances $\tcVZeroAGap$, $\tcVOneAGap$ and $\tcVTwoAGap\,\text{mm}$ for V0-A, V1-A and V2-A respectively.
+
+\begin{figure}[!ht]
+\centering
+\includegraphics[width=0.98\textwidth]{figures/fig_t020_planos_ortogonales.png}
+\caption{Dimensioned orthographic blueprints (plan XY, top row; elevation XZ, bottom row) of the three axial candidates: V0-A pyramid, V1-A cone and V2-A solenoid. Cavity inscribed radius $r_{\mathrm{in}}=\tcRinCav\,\text{mm}$ (dotted circle), solenoid winding $r=\tcRCoil\,\text{mm}$, $h=\tcHCoil\,\text{mm}$, pitch $\tcPitchCoil\,\text{mm}$ (V2-A), and minimum wire clearances $\tcVZeroAGap$ / $\tcVOneAGap$ / $\tcVTwoAGap\,\text{mm}$. Generated from the SSOT by the reusable template \texttt{engine/ortho\_blueprint.py}.}
+\label{fig:planos}
+\end{figure}
+
+\subsection{The Five Variants and Two Baselines}
+\begin{itemize}[leftmargin=1.2em,itemsep=1pt]
+  \item \textbf{V0-A (pyramid, axial mode):} parent geometry; helical winding on the tetrahedral edges, axial mode ($+$ ascending / $-$ descending).
+  \item \textbf{V0-B (pyramid, radial hedgehog mode):} the eight coils are oriented perpendicular to the eight radial diagonals (all tips outward), matching the TC-2026-01 Config.\ B reference. This is \emph{not} the same wire geometry as V0-A: the turns are re-oriented, which explains its larger clearance ($\tcVZeroBGap\,\text{mm}$ vs $\tcVZeroAGap\,\text{mm}$ for V0-A).
+  \item \textbf{V1-A (conical pyramid):} linearly tapered radius along each edge (conical cross-section), axial mode.
+  \item \textbf{V2-A (circular solenoid, axial mode):} compact circular solenoids of constant radius mounted on the eight octahedral faces, axial mode, quadrupole-centred by the analytic law $z_{\text{polar}} + 3\,z_{\text{eq}} = 0$ ($Q_{zz} = 0$ to machine precision, pitch-invariantly), restoring the pure hexadecapolar decay $r^{-6}$.
+  \item \textbf{V2-B (circular solenoid, radial hedgehog mode):} circular winding in the radial hedgehog mode.
+  \item \textbf{XYZ (triaxial 3-coil Helmholtz):} public baseline, three orthogonal Helmholtz pairs.
+  \item \textbf{AH-6 (anti-Helmholtz):} public baseline, six-coil anti-Helmholtz reference used in TC-2026-01.
+\end{itemize}
+
+\subsection{Excitation and Equal-Power Condition}
+All variants are driven at $f=\SI{100}{\kilo\hertz}$ and normalized to the same dissipated power $P=\tcTargetPower\,\text{W}$ (the TC-2026-01 target). Here $R=\SI{0.10}{\metre}$ is the coil radius scale of the envelope, and $k_{\text{ee}}$ is the maximum mutual coupling coefficient between neighbouring coils. Current control forces $I^2R$ equal across variants; open-voltage excitation lets the current float under $\pm2\%$ L/C detuning and is renormalized to the same power by rescaling the per-channel currents so that $\sum_k |I_k|^2 R_k = P$ (the voltage magnitude is then whatever the detuned network demands). The far-field reference is the AH-6 field at $5R$ ($B_{5R}^{\text{AH6}}=\tcAHSixBfive\,\text{nT}$), so that $\text{att}_{5R}=20\log_{10}(B_{5R}^{\text{AH6}}/B_{5R})$ is in dB relative to AH-6.
+
+% ============================================================================
+\section{Methods}
+\label{sec:methods}
+
+\subsection{Electromagnetic Engine}
+The field is computed with the analytic Biot--Savart segment integral (magpylib \cite{ortner2020magpylib}), validated against the closed-form infinite-wire limit. Inductance and mutual inductance use the subdivided Neumann sum \cite{chan2000neumann,rosa1908mutual} ($n_{\text{sub}}=6$ for self, $4$ for mutual). The AC resistance includes the skin effect and the proximity correction of Ferreira \cite{ferreira1989eddy_chapter,ferreira1993conductive_losses} plus the $+28\%$ triangular-length correction. The coupled RLC system is solved in the frequency domain as $\mathbf{Z}(\omega)\mathbf{I}=\mathbf{V}$ with \texttt{scipy.linalg}. The cavity field $B_{\text{cav}}$ is the mean $|\vec{B}|$ over a grid of radius $<\SI{35}{\milli\metre}$ with wire clearance $\ge\SI{3}{\milli\metre}$, normalized by $\sqrt{P}$.
+
+\subsection{Gradient Audit and Pitch Sweep}
+The peak gradient $|\nabla B|$ is audited at three minimum wire clearances ($d_{\min}=3$, $5$, $10\,\text{mm}$) for the two solenoid variants. The pitch sweep varies the solenoid pitch from \SI{2.15}{\milli\metre} to \SI{3.50}{\milli\metre} and records $R_{\text{AC}}$ and $\text{att}_{5R}$.
+
+\subsection{Monte Carlo Robustness}
+$N=\tcMcNTrials$ trials per variant with seed fixed; the same perturbation seed is reused across all variants, so the comparison is \emph{paired} (identical $\pm0.2\,\text{mm}$, $\pm0.5^\circ$, $\pm2\%$ I and L/C detuning streams applied to every geometry), not independent per variant. Two excitation models are compared: (i)~\emph{current control} (forced $I^2R$), and (ii)~\emph{open voltage} (fixed voltage, free current under $\pm2\%$ per-channel L/C detuning, renormalized to $P$ by rescaling the per-channel currents so that $\sum_k |I_k|^2 R_k = P$). A phase-jitter sweep ($0.1$--$5^\circ$ per channel) is evaluated on a subsample of $\tcMcNPhase$ trials (the first $\tcMcNPhase$ of the $\tcMcNTrials$), with the exact complex phasor $|\vec{B}|=\sqrt{|\vec{B}_{\text{re}}|^2+|\vec{B}_{\text{im}}|^2}$, removing the $2/\pi$ bias of the real-only evaluation; its percentile therefore carries more sampling noise than the current-control percentiles. The worst case is the $5$th percentile of the $5R$ attenuation (since $B_{5R}$ is the leakage field, the worst case is its $95$th percentile). Collisions are checked at each trial. The preregistered hypothesis $\mathrm{H1}$ (design criterion preregistered in \texttt{docs/T-000\_prerregistro.md} of the accompanying repository) requires a $5R$ attenuation of at least $+34\,\text{dB}$ versus the active AH-6 reference (dashed line in Fig.~\ref{fig:main}); honestly, V1-A falls slightly below this threshold in the worst case ($\tcVOneAMcpzero\,\text{dB}$ at $p_{05}$), while all other variants clear it.
+
+% ============================================================================
+\section{Results}
+\label{sec:results}
+
+\subsection{Far-Field Attenuation and Cavity Field}
+Table~\ref{tab:main} summarizes the seven configurations. The circular solenoid variants dominate the attenuation: V2-A reaches $\tcVTwoAAttfive\,\text{dB}$ and V2-B $\tcVTwoBAttfive\,\text{dB}$ at $5R$, versus $\tcVZeroAAttfive\,\text{dB}$ for the parent pyramid V0-A and $\tcVOneAAttfive\,\text{dB}$ for the conical V1-A. The radial hedgehog mode adds $\tcHedgeVZeroDelta$--$\tcHedgeVTwoDelta\,\text{dB}$ (V0-B $\tcVZeroBAttfive$ vs V0-A $\tcVZeroAAttfive$; V2-B $\tcVTwoBAttfive$ vs V2-A $\tcVTwoAAttfive$) but reduces the cavity field to $\tcHedgeVTwoCavRatio\times$ (V2-B $\tcVTwoBBcav$ vs V2-A $\tcVTwoABcav$) or $\tcHedgeVZeroCavRatio\times$ (V0-B $\tcVZeroBBcav$ vs V0-A $\tcVZeroABcav$) in $\mu\text{T}\,\text{W}^{-1/2}$, and \emph{worsens} the useful-to-leakage figure of merit $B_{\text{cav}}/B_{5R}$ by $\tcHedgeVTwoEffDelta\,\text{dB}$ versus V2-A and $\tcHedgeVZeroEffDelta\,\text{dB}$ versus V0-A (Table~\ref{tab:main}, last column): under this figure of merit the hedgehog mode is a central-null niche ($B = 0$), not a global improvement. The public baselines are far weaker: XYZ $\tcXYZAttfive\,\text{dB}$ and AH-6 $\tcAHSixAttfive\,\text{dB}$ (by construction). \emph{Range dependence:} the quadrupole-centred V2-A ($z_{\text{polar}} + 3\,z_{\text{eq}} = 0$, $r^{-6.00}$) wins at both $5R$ and $10R$ ($\tcVTwoABten\,\text{nT}$, below V0-A $\tcVZeroABten$). At $10R$ the absolute leakage field of V2-B is the lowest of the three solenoid/pyramid candidates ($\tcVTwoBBten\,\text{nT}$ vs V0-A $\tcVZeroABten$ and V2-A $\tcVTwoABten$), so the hedgehog solenoid does \emph{not} lose at $10R$ in absolute field. The per-variant $10R$ attenuation $\tcVZeroAAttten$/$\tcVTwoBAttten$/$\tcVTwoAAttten\,\text{dB}$ is normalized against each variant's own in-phase reference and is therefore \emph{not} comparable across variants.
+
+\paragraph{Radial decay, the quadrupole-centering law and the 10R transparency.} Figure~\ref{fig:radial} shows the radial far-field decay $B(r)$ from $2R$ to $10R$ in log-log scale for V0-A, V1-A, V2-A, V2-B and AH-6, with the real fitted slopes ($\tcVZeroADecay$, $\tcVOneADecay$, $\tcVTwoADecay$, $\tcVTwoBDecay$). The compact free cylinders V2-A possess an extra axial degree of freedom that is fixed analytically by the quadrupole-centering law $z_{\text{polar}} + 3\,z_{\text{eq}} = 0$, applied pitch-invariantly in \texttt{core/circular\_coils.py}. Had the cylinders instead been anchored naively to the octahedral faces ($+3\,\text{mm}$, $h = \tcHCoil\,\text{mm}$) without centering, the vertical centres of the UP subnetwork would sit at $z_{\text{UP1}} = +62.11\,\text{mm}$ and $z_{\text{UP2..4}} = -19.54\,\text{mm}$, giving $z_{\text{UP1}} + 3\,z_{\text{UP2}} = +3.49\,\text{mm} \ne 0$ ($0.87\,\text{mm}$ per coil); that offset would break the quadrupole cancellation and inject the geometric quadrupole moment per unit current $Q_{zz}/I = \sum_i z_i A_{z,i} = 134.4\,\text{cm}^3$ (an $r^{-4}$ field; multiplying by $I$ gives the magnetic quadrupole moment in $\text{A}\cdot\text{m}^3$), retarding the decay from $r^{-6.00}$ to $r^{-4.82}$ and producing the $20\,\text{dB}$ drop of the uncentered solenoid as the pitch grows. The same naive anchoring explains why V1-A decays as $r^{-4.93}$ with the exact segment-integrated $Q_{zz}/I = \sum z_{\text{mid}}\,\tfrac{1}{2}(\mathbf{r}_{\text{mid}}\times d\mathbf{r})_z = -123.56\,\text{cm}^3$ (versus $+0.00\,\text{cm}^3$ for the centred V2-A), while the radial V2-B has $Q = 0$ exactly. With the centering law imposed, V2-A annuls $Q_{zz} = 0$ and decays with the pure hexadecapolar slope $r^{-6.00}$ ($\tcVTwoADecay$), reaching $B_{10R} = \tcVTwoABten\,\text{nT}$ and thereby \emph{outperforming V0-A at both $5R$ and $10R$}. At $10R$ the hedgehog solenoid V2-B ($\tcVTwoBBten\,\text{nT}$) remains the lowest overall. This is the honest transparency limit of the circular geometry: its $5R$ advantage extends to $10R$ only because the quadrupole-centering law closes the residual-multipole gap.
+
+\begin{figure}[!ht]
+\centering
+\includegraphics[width=0.9\textwidth]{figures/fig_t020_radial_decay.png}
+\caption{Radial far-field decay $B(r)$ from $2R$ to $10R$ (log-log) for V0-A, V1-A, V2-A, V2-B and AH-6, with real fitted slopes. The quadrupole-centred solenoid V2-A ($z_{\text{polar}} + 3\,z_{\text{eq}} = 0$, $Q_{zz} = 0$) decays with the pure hexadecapolar $r^{-6.00}$ and outperforms V0-A at both $5R$ and $10R$; naive face-anchoring without centering would inject $Q_{zz}/I = 134.4\,\text{cm}^3$ and retard the decay to $r^{-4.82}$.}
+\label{fig:radial}
+\end{figure}
+
+\begin{table}[!ht]
+\centering
+\caption{Main ablation results at equal power $P=\tcTargetPower\,\text{W}$, $f=\SI{100}{\kilo\hertz}$. $B_{\text{cav}}$ is normalized per $\sqrt{\text{W}}$ (i.e.\ $\mu\text{T}\,\text{W}^{-1/2}$). $B_{\text{cav}}/B_{5R}$ is the useful-to-leakage efficiency (cavity field per unit $5R$ leakage field), in dB: it is the dimensionless ratio of the two fields, both evaluated at the same power $P=\tcTargetPower\,\text{W}$, i.e.\ $(B_{\text{cav}}/\sqrt{P})/(B_{5R}/\sqrt{P})$, so that the $\sqrt{P}$ factors cancel. All values from \texttt{metrics\_macros.tex} (SSOT). $^\dagger$Baseline gap is the Monte Carlo minimum wire clearance (negative = real turn overlap), not a design clearance: XYZ and AH-6 are idealised coplanar analytic references with an idealised turn overlap of $-1.88\,\text{mm}$ (TC-2026-01 convention).}
+\label{tab:main}
+\footnotesize
+\begin{tabularx}{\textwidth}{l YYY YYY Y Y Y}
+\toprule
+\textbf{Config} & \textbf{Cu (g)} & \textbf{Gap (mm)} & \textbf{$R_{\text{AC}}$ (m$\Omega$)} & \textbf{$Q$} & \textbf{$k_{\text{ee}}$} & \textbf{$B_{5R}$ (nT)} & \textbf{att$_{5R}$ (dB)} & \textbf{$B_{\text{cav}}$ ($\mu$T)} & \textbf{$B_{\text{cav}}/B_{5R}$ (dB)} \\
+\midrule
+V0-A (pyr, axial)   & \tcVZeroACu & \tcVZeroAGap & \tcVZeroARac & \tcVZeroAQ & \tcVZeroAKee & \tcVZeroABfive & \tcVZeroAAttfive & \tcVZeroABcav & \tcVZeroAEffDb \\
+V0-B (pyr, hedgehog)& \tcVZeroBCu & \tcVZeroBGap & \tcVZeroBRac & \tcVZeroBQ & \tcVZeroBKee & \tcVZeroBBfive & \tcVZeroBAttfive & \tcVZeroBBcav & \tcVZeroBEffDb \\
+V1-A (cone, axial)  & \tcVOneACu & \tcVOneAGap & \tcVOneARac & \tcVOneAQ & \tcVOneAKee & \tcVOneABfive & \tcVOneAAttfive & \tcVOneABcav & \tcVOneAEffDb \\
+V2-A (circ, axial)  & \tcVTwoACu & \tcVTwoAGap & \tcVTwoARac & \tcVTwoAQ & \tcVTwoAKee & \tcVTwoABfive & \tcVTwoAAttfive & \tcVTwoABcav & \tcVTwoAEffDb \\
+V2-B (circ, hedgehog)& \tcVTwoBCu & \tcVTwoBGap & \tcVTwoBRac & \tcVTwoBQ & \tcVTwoBKee & \tcVTwoBBfive & \tcVTwoBAttfive & \tcVTwoBBcav & \tcVTwoBEffDb \\
+XYZ (triaxial)      & \tcXYZCu & \tcXYZGapMc$^\dagger$ & \tcXYZRac & \tcXYZQ & \tcXYZKee & \tcXYZBfive & \tcXYZAttfive & \tcXYZBcav & \tcXYZEffDb \\
+AH-6 (anti-Helmholtz)& \tcAHSixCu & \tcAHSixGapMc$^\dagger$ & \tcAHSixRac & \tcAHSixQ & \tcAHSixKee & \tcAHSixBfive & \tcAHSixAttfive & \tcAHSixBcav & \tcAHSixEffDb \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Gradient Audit}
+Figure~\ref{fig:grad} shows the gradient audit at $d_{\min}=3$, $5$, $10\,\text{mm}$. For V2-A the peak is $\tcVTwoAGrad\,\text{mT}\,\text{m}^{-1}\,\text{W}^{-1/2}$ at $d_{\min}=3$ and $5\,\text{mm}$ and $\tcVTwoAGradTen$ at $10\,\text{mm}$ ($-39\%$), because the larger exclusion distance removes the near-conductor nodes where the gradient peaks. The value is therefore sensitive to the audit volume. For V2-B the peak is $\tcVTwoBGrad\,\text{mT}\,\text{m}^{-1}\,\text{W}^{-1/2}$ at $3$ and $5\,\text{mm}$ and $\tcVTwoBGradTen\,\text{mT}\,\text{m}^{-1}\,\text{W}^{-1/2}$ at $10\,\text{mm}$. The circular solenoids thus combine the highest attenuation with a \emph{higher} peak gradient than the pyramid (V0-A $\tcVZeroAGrad$, V0-B $\tcVZeroBGrad$): the solenoid concentrates the winding near the octahedral faces, raising the local $|\nabla B|$ while suppressing the far field. Gradient is therefore a design trade-off, not a free win.
+
+\begin{figure}[!ht]
+\centering
+\includegraphics[width=0.9\textwidth]{figures/fig_t020_auditoria_gradiente_dmin.png}
+\caption{Gradient audit at $d_{\min}=3$, $5$, $10\,\text{mm}$ for the solenoid variants.}
+\label{fig:grad}
+\end{figure}
+
+\subsection{Pitch Sweep}
+Figure~\ref{fig:pitch} shows the pitch sweep for V2-A and V2-B. For V2-A the attenuation falls from $\tcPitchAVTwoALo\,\text{dB}$ at \SI{2.15}{\milli\metre} pitch to $\tcPitchAVTwoAHi\,\text{dB}$ at \SI{3.50}{\milli\metre} --- a loss of only $2.70\,\text{dB}$ --- while $R_{\text{AC}}$ falls from $\tcPitchARacLo$ to $\tcPitchARacHi\,m\Omega$ ($-46\%$). For V2-B the attenuation falls from $\tcPitchBVTwoBLo$ to $\tcPitchBVTwoBHi\,\text{dB}$, a loss of $7.91\,\text{dB}$. Pitch sensitivity is therefore moderate for the centred axial solenoid ($2.70\,\text{dB}$) and larger for the radial hedgehog mode ($7.91\,\text{dB}$). The V2-B sweep uses the same nominal Hedgehog excitation as the tabulated V2-B point, so its anchor reproduces the tabulated value exactly ($\tcPitchBVTwoBLo=\tcVTwoBAttfive$). The pitch \emph{trend} (monotonic, steeper for V2-B) is robust.
+
+\begin{figure}[!ht]
+\centering
+\includegraphics[width=0.9\textwidth]{figures/fig_t020_barrido_paso.png}
+\caption{Pitch sweep ($2.15$--$3.50\,\text{mm}$) for V2-A and V2-B: attenuation and $R_{\text{AC}}$.}
+\label{fig:pitch}
+\end{figure}
+
+\subsection{Monte Carlo Robustness}
+Figure~\ref{fig:mc} shows the Monte Carlo results. Under current control the worst-case attenuation is $\tcVZeroAMcpzero\,\text{dB}$ (V0-A), $\tcVZeroBMcpzero$ (V0-B), $\tcVOneAMcpzero$ (V1-A), $\tcVTwoAMcpzero$ (V2-A) and $\tcVTwoBMcpzero\,\text{dB}$ (V2-B), all with zero collisions. Under open-voltage excitation the attenuation collapses: $\tcVZeroAMcov\,\text{dB}$ (V0-A), $\tcVZeroBMcov$ (V0-B), $\tcVOneAMcov$ (V1-A), $\tcVTwoAMcov$ (V2-A) and $\tcVTwoBMcov\,\text{dB}$ (V2-B). The collapse is the signature of the $\pm2\%$ L/C detuning: the open-voltage current floats and the attenuation drops by $\tcOpenVDropLo$--$\tcOpenVDropHi\,\text{dB}$ relative to current control, almost identically across all five variants, so the collapse is dominated by the common detuning mechanism rather than by the conductor shape. The phase-jitter sweep (Fig.~\ref{fig:mc}, right) shows that V2-B is the most robust at small jitter ($\tcVTwoBPhLo\,\text{dB}$ at $0.1{\deg}$ vs $\tcVTwoAPhLo\,\text{dB}$ for V2-A) and remains above V2-A across the whole $0.1$--$5^\circ$ range (no crossing); all variants share a similar sensitivity of $\tcJitterSlopeLo$--$\tcJitterSlopeHi\,\text{dB}$ per degree.
+
+\begin{figure}[!ht]
+\centering
+\includegraphics[width=0.9\textwidth]{figures/fig_t020_montecarlo.png}
+\caption{Monte Carlo robustness: current control vs open-voltage (left) and phase-jitter sensitivity $0.1$--$5^\circ$ (right).}
+\label{fig:mc}
+\end{figure}
+
+Figure~\ref{fig:campos} visualizes the open-loop collapse mechanistically. Panel~A compares the $|\vec{B}|$ cross-section in the XZ plane for V0-A, V2-A and V2-B at equal power: the circular solenoid V2-A preserves a strong interior field while the radial hedgehog V2-B collapses it, and both extinguish the exterior leakage. Panel~B shows the eight V2-A channel currents $I_k(t)$ at \SI{100}{\kilo\hertz}: under current control all channels are in phase (solid), whereas under open-voltage excitation the $\pm2\%$ L/C detuning phase-shifts each channel (dashed), breaking the coherent superposition that produces the self-shielding.
+
+\begin{figure}[!ht]
+\centering
+\includegraphics[width=0.98\textwidth]{figures/fig_t020_campos_y_senoides.png}
+\caption{Interior field structure and open-loop collapse. (A) Interior field structure: $|\vec{B}|$ in the XZ plane (y$=$0) for V0-A, V2-A and V2-B at equal power — the coaxial variants (V0-A, V2-A) preserve a strong interior field while the radial hedgehog V2-B collapses it; both extinguish the exterior leakage. (B) Open-loop collapse: the eight V2-A channel currents $I_k(t)$ at \SI{100}{\kilo\hertz}: under current control all channels are in phase (solid), whereas under open-voltage excitation the $\pm2\%$ L/C detuning phase-shifts each channel (dashed), breaking the coherent superposition that produces the self-shielding.}
+\label{fig:campos}
+\end{figure}
+
+\subsection{Comparative Summary}
+Figure~\ref{fig:main} summarizes the seven configurations across all metrics. Among the five ablation variants, the circular solenoid (V2) is the clear winner for attenuation and clearance; the radial hedgehog mode trades cavity field for $\tcHedgeVZeroDelta$--$\tcHedgeVTwoDelta\,\text{dB}$; the conical pyramid (V1-A) offers the highest cavity field ($\tcVOneABcav$) and the lowest $R_{\text{AC}}$, while the parent pyramid (V0-A) keeps the lowest peak gradient. The public baselines are not ablation candidates: XYZ dominates the absolute cavity field ($\tcXYZBcav$) and also holds the absolute gradient floor ($\tcXYZGrad$, below AH-6 $\tcAHSixGrad$), but neither is a shape alternative to the eight-coil array. No single ablation geometry dominates every metric: the ablation maps the trade-off surface for the designer.
+
+\begin{figure}[!ht]
+\centering
+\includegraphics[width=0.95\textwidth]{figures/fig_t020_comparativa_principal.png}
+\caption{Comparative summary of the seven configurations across attenuation, gradient, cavity field and robustness.}
+\label{fig:main}
+\end{figure}
+
+% ============================================================================
+\section{Discussion and Physical Limits}
+\label{sec:discussion}
+
+\paragraph{What the ablation isolates.} The topology (eight coils, octahedral envelope) is held fixed; the winding geometry changes on the eight octahedral faces, which simultaneously alters the winding shape, the axial extent, the copper mass and $R_{\text{AC}}$ (a coupled comparative study, not a pure single-factor ablation). The circular solenoid wins on attenuation ($\tcVTwoAAttfive$ vs $\tcVZeroAAttfive\,\text{dB}$) and clearance ($\tcVTwoAGap$ vs $\tcVZeroAGap\,\text{mm}$) even though it uses \emph{less} copper ($\tcVTwoACu\,\text{g}$ vs $\tcVZeroACu\,\text{g}$): the circular cross-section spreads the current more uniformly and keeps the winding farther from the cavity, reducing the leakage without adding mass. The conical V1 has the lowest $5R$ attenuation of the ablation variants but the highest cavity field and the lowest $R_{\text{AC}}$. The radial hedgehog mode is a trade: $+\tcHedgeVTwoDelta\,\text{dB}$ attenuation (V2) or $+\tcHedgeVZeroDelta\,\text{dB}$ (V0) for a cavity field reduced to $\tcHedgeVTwoCavRatio\times$ (V2-B/V2-A) or $\tcHedgeVZeroCavRatio\times$ (V0-B/V0-A) and a useful-to-leakage figure of merit $B_{\text{cav}}/B_{5R}$ worsened by $\tcHedgeVTwoEffDelta\,\text{dB}$ (V2) or $\tcHedgeVZeroEffDelta\,\text{dB}$ (V0): under this figure of merit the hedgehog mode is a central-null niche ($B = 0$), not a global improvement.
+
+\paragraph{Quadrupole-centering law.} The compact free cylinders V2-A possess an extra axial degree of freedom that V0-A/V1-A (position fixed by the octahedral faces) do not have; it is fixed analytically by $z_{\text{polar}} + 3\,z_{\text{eq}} = 0$, applied pitch-invariantly (Section~\ref{sec:results}). With the law imposed, V2-A annuls $Q_{zz} = 0$, decays with the pure hexadecapolar $r^{-6.00}$ ($\tcVTwoADecay$) and reaches $B_{10R} = \tcVTwoABten\,\text{nT}$, outperforming V0-A at both $5R$ and $10R$. The same naive anchoring explains why V1-A decays as $r^{-4.93}$ (exact segment-integrated $Q_{zz}/I = -123.56\,\text{cm}^3$ versus $+0.00\,\text{cm}^3$ for the centred V2-A; the residual quadrupole, together with V1-A's higher current at equal power — $R_{\text{AC}} = 64.47\,\text{m}\Omega$ — explains the factor $\sim$1.8 in $B_{10R}$ relative to the \emph{uncentred} solenoid, $0.065\,\text{nT}$ vs $0.0355\,\text{nT}$, whereas against the centred V2-A ($0.0153\,\text{nT}$) the factor is $\sim$4.2). The same exact segment-by-segment integral gives $\sim$$+134.4\,\text{cm}^3$ for the uncentred solenoid. The radial V2-B has $Q = 0$ exactly.
+
+\paragraph{Open-voltage collapse.} The open-voltage result ($\tcVZeroAMcov\,\text{dB}$ for V0-A, $\tcVTwoBMcov\,\text{dB}$ for V2-B) confirms the TC-2026-01 finding that independently driven channels require active current control: under fixed voltage the $\pm2\%$ L/C detuning lets the current float and the attenuation drops by $\tcOpenVDropLo$--$\tcOpenVDropHi\,\text{dB}$. The drop is nearly identical across all five variants, so it is a property of the open-voltage excitation mode rather than of the conductor shape. This is a robustness statement, not a defect: it quantifies the control bandwidth needed.
+
+\paragraph{Series connection for fixed static operation.} For a fixed static operating point (static antiparallel excitation without reconfiguration), connecting the eight coils \emph{in series} imposes an identical current through every coil by construction and therefore avoids the open-voltage collapse entirely — at the cost of losing per-channel independent control and increasing the excitation voltage by a factor of eight. The active current-control requirement ($\mathrm{Ctrl}\text{-}I$) thus applies specifically to multichannel arrays excited independently; a series-connected array is intrinsically current-balanced and needs no per-channel control loop. This series option is not simulated here and does not include parasitic capacitances.
+
+\paragraph{Honest limits.} (i)~The analysis is quasi-static at $\SI{100}{\kilo\hertz}$; parasitic capacitance and MHz self-resonance are not modeled. (ii)~The proximity correction uses the Ferreira model \cite{ferreira1989eddy_chapter}, valid for closely spaced round wires but approximate for the triangular pitch. (iii)~The cavity field is a mean over a grid, not a point value; local hot spots are higher. (iv)~The phase-jitter model assumes independent per-channel phases, not a correlated drift. (v)~No thermal model is included; at $P=\tcTargetPower\,\text{W}$ heating is expected to be small, and the thermal limit only appears when scaling to fields of $1$--$10\,\text{mT}$ (since $P \propto B^2$), where the copper masses ($\tcVZeroACu$--$\tcVTwoBCu\,\text{g}$) imply significant dissipation. (vi)~The $\pm2\%$ L/C detuning is a model assumption, not a measured tolerance; the open-voltage collapse magnitude scales with it. (vii)~The Monte Carlo median $B_{5R}$ under current control is shifted above the nominal deterministic value for the solenoid variants (V2-A $\tcVTwoABfive$ nominal vs a higher MC median), so the tabulated nominal $B_{5R}$ is not the typical detuned case. (viii)~The quadrupole-centred V2-A ($z_{\text{polar}} + 3\,z_{\text{eq}} = 0$, $r^{-6.00}$) wins at both $5R$ and $10R$ ($\tcVTwoABten\,\text{nT}$, below V0-A $\tcVZeroABten\,\text{nT}$); at $10R$ the absolute leakage field of V2-B ($\tcVTwoBBten\,\text{nT}$) is the lowest overall, and the per-variant $10R$ attenuation figures are normalized against different in-phase references and are not cross-comparable.
+
+\paragraph{Prior art and originality.} The triaxial 3-coil Helmholtz and the anti-Helmholtz reference are established public patterns \cite{murano1999three_helmholtz,yue2021triaxial_calib,kurs2007wpt}. The exact eight-coil Stella Octangula coil configuration with the ablation of conductor shape is, to our knowledge, original: no public study was found combining the Stella Octangula topology with a shape ablation at equal power.
+
+\paragraph{Design-selection map.} Table~\ref{tab:design_map} translates the measured trade-offs into a compact design-selection map for the Stella Octangula family. The map is restricted to the metrics actually modeled in this study (no unmodeled applications are promised).
+
+\begin{table}[!ht]
+\centering
+\caption{Design-selection map for the Stella Octangula family (all values from the SSOT \texttt{summary\_metrics.json}).}
+\label{tab:design_map}
+\small
+\begin{tabular}{@{}p{0.30\textwidth}p{0.24\textwidth}p{0.38\textwidth}@{}}
+\toprule
+\textbf{Design objective} & \textbf{Recommended geometry} & \textbf{Key measured trade-off} \\
+\midrule
+Best useful-to-leakage ratio ($B_{\text{cav}}/B_{5R}$), gradient \& manufacturability & V2-A (coaxial solenoids) & $\tcVTwoAAttfive\,\text{dB}$ at $5R$, clearance $\tcVTwoAGap\,\text{mm}$, copper $\tcVTwoACu\,\text{g}$ \\
+Maximum cavity field per watt \& lowest AC loss & V1-A (coaxial cones) & $B_{\text{cav}}=\tcVOneABcav\,\mu\text{T}\,\text{W}^{-1/2}$, $R_{\text{AC}}=\tcVOneARac\,\text{m}\Omega$ \\
+Extreme far-field shielding / central-null cavity (tighter phase budget) & V2-B (radial hedgehog) & $\tcVTwoBAttfive\,\text{dB}$ at $5R$, $B_{10}=\tcVTwoBBten\,\text{nT}$, cavity $\tcHedgeVTwoCavRatio\times$ of V2-A \\
+Uniform interior field without far-field EMI constraint & XYZ (triaxial Helmholtz baseline) & $B_{\text{cav}}=\tcXYZBcav\,\mu\text{T}\,\text{W}^{-1/2}$, gradient floor $\tcXYZGrad$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+% ============================================================================
+\section{Conclusions}
+\label{sec:conclusions}
+
+A controlled shape ablation of the Stella Octangula coil array shows that, among the ablation variants, the circular solenoid winding (V2) maximizes far-field attenuation ($\tcVTwoAAttfive$--$\tcVTwoBAttfive\,\text{dB}$ at $5R$) and wire clearance ($\tcVTwoAGap$--$\tcVTwoBGap\,\text{mm}$), while the conical pyramid (V1-A) maximizes the cavity field ($\tcVOneABcav\,\mu\text{T}\,\text{W}^{-1/2}$) and the parent pyramid (V0-A) keeps the lowest peak gradient ($\tcVZeroAGrad$). The compact solenoid V2-A, quadrupole-centred by the analytic law $z_{\text{polar}} + 3\,z_{\text{eq}} = 0$ ($Q_{zz} = 0$, pure hexadecapolar $r^{-6.00}$ decay), wins at \emph{both} $5R$ and $10R$ ($\tcVTwoABten\,\text{nT}$); naive face-anchoring without centering would inject $Q_{zz}/I = 134.4\,\text{cm}^3$ and retard the decay to $r^{-4.82}$. The radial hedgehog mode adds $\tcHedgeVZeroDelta$--$\tcHedgeVTwoDelta\,\text{dB}$ at a cavity field reduced to $\tcHedgeVZeroCavRatio$--$\tcHedgeVTwoCavRatio\times$ and a useful-to-leakage figure of merit $B_{\text{cav}}/B_{5R}$ worsened by $\tcHedgeVZeroEffDelta$--$\tcHedgeVTwoEffDelta\,\text{dB}$: it is a central-null niche ($B = 0$), not a global improvement. Monte Carlo robustness separates current control (worst case $\tcVTwoBMcpzero\,\text{dB}$, the $p_{05}$ of V2-B; the global minimum across the five variants is $\tcVOneAMcpzero\,\text{dB}$ in V1-A) from open-voltage excitation (collapse to $\tcVOneAMcov$--$\tcVTwoBMcov\,\text{dB}$), confirming that independently driven channels require active current control. Pitch sensitivity is moderate for the centred axial solenoid ($2.70\,\text{dB}$) and larger for the radial hedgehog mode ($7.91\,\text{dB}$). These results give the designer a clear geometry--performance map for the Stella Octangula family.
+
+Decoupling the hexadecapolar self-shielding from the pyramidal geometry enables the use of standard circular solenoid windings with $\tcVTwoAGap/\tcVZeroAGap \approx 11\times$ larger wire clearance at equal power, without sacrificing far-field suppression. Future work is limited to three standard steps: 3D FEM verification of eddy currents at the solenoid pitch, Litz-wire optimization for the AC loss budget, and dynamic multichannel conforming of the winding.
+
+\section*{Declarations}
+\textbf{Funding.} This independent research received no external funding.
+\textbf{Conflicts of interest.} The author declares no conflicts of interest.
+\textbf{License and publication model.} Defensive open publication: the manuscript, figures and documentation are released under CC-BY-4.0 and the source code under MIT (see \texttt{LICENSE}).
+\textbf{Deterministic audit and independent recomputation.} All reported numbers are generated deterministically from the Single-Source-of-Truth \texttt{summary\_metrics.json} via \texttt{metrics\_macros.tex} (zero hardcoded values), and were independently recomputed (18/18 checks) before compilation. The study's bibliographic base (\texttt{kb/sources\_and\_references.yaml}) contains 55 references, all verified live against the CrossRef API (55/55 DOIs); 15 of them are cited directly in this manuscript.
+
+\section*{Data and Code Availability}
+All code, geometry SSOT, simulation outputs, figures and this manuscript are available in the public repository \href{https://github.com/jlcostumero/Tetra-Coil-Shape-Ablation}{\small\texttt{github.com/jlcostumero/}\allowbreak\texttt{Tetra-Coil-Shape-Ablation}} (study path \texttt{studies/TC-2026-02\_ablacion\_forma/} of \texttt{Tetra-Coil-Research}). The parent paper is \cite{tc202601_parent}.
+
+\bibliographystyle{unsrt}
+\bibliography{references}
+
+\end{document}

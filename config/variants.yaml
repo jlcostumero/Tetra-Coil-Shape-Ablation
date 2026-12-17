@@ -1,0 +1,67 @@
+# Variantes paramétricas SSOT — TC-2026-02 (Fork A: Ablación de Forma)
+study_id: "TC-2026-02"
+parent_study: "TC-2026-01"
+parent_doi: "10.5281/zenodo.25249330"
+frequency_hz: 100000.0
+target_power_w: 0.6697278267474509
+wire_radius_mm: 0.95
+n_turns_per_coil: 18
+cavity_eval_radius_mm: 35.0
+wire_exclusion_mm: 3.0
+far_field_radii_m: [0.50, 1.00]   # 5R, 10R
+
+variants:
+  - id: "V0_piramide_ref"
+    source_module: "core/geometry_core.py"
+    shape: "triangular_pyramid"
+    n_channels: 8
+    wire_length_m: 20.285
+    copper_mass_g: 537.9
+    min_wire_gap_mm: 3.52
+    cell_wall_margin_mm: 1.76
+    coaxial_return: true
+
+  - id: "V1_cono_circular_eq_area"
+    source_module: "core/circular_coils.py"
+    shape: "truncated_circular_cone"
+    n_channels: 8
+    r_base_mm: 32.67
+    r_tip_mm: 3.92
+    wire_length_m: 16.544
+    copper_mass_g: 420.3
+    min_wire_gap_mm: 5.39
+    min_cavity_radius_mm: 39.08
+    coaxial_return: true
+
+  - id: "V2_solenoide_circular"
+    source_module: "core/circular_coils.py"
+    shape: "cylindrical_solenoid_coaxial"
+    n_channels: 8
+    r_base_mm: 18.50
+    r_tip_mm: 18.50
+    wire_length_m: 16.724
+    copper_mass_g: 424.9
+    min_wire_gap_mm: 18.89
+    min_cavity_radius_mm: 39.24
+    coaxial_return: true
+
+  - id: "V2_B_solenoide_radial"
+    source_module: "core/circular_coils.py"
+    shape: "cylindrical_solenoid_radial_to_center"
+    n_channels: 8
+    r_base_mm: 18.50
+    r_tip_mm: 18.50
+    wire_length_m: 16.724
+    copper_mass_g: 424.9
+    min_wire_gap_mm: 19.30
+    min_cavity_radius_mm: 47.57
+    coaxial_return: true
+    role: "state_of_the_art_aircore_octomag_reference"
+
+baselines:
+  - id: "XYZ_eq_mass"
+    n_channels: 3
+    source_ref: "TC-2026-01 (solo lectura)"
+  - id: "AH6_active"
+    n_channels: 6
+    source_ref: "TC-2026-01 (solo lectura)"

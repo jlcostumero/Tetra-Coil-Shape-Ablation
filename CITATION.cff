@@ -1,0 +1,26 @@
+cff-version: 1.2.0
+message: "If you use this software/paper, please cite it as below."
+title: "Effect of Winding Geometry on Far-Field Self-Shielding in a Stella Octangula Coil Array: Compact Circular Solenoids vs. Pyramidal Windings"
+type: article
+abstract: "Controlled ablation of the conductor shape (pyramid, conical, circular solenoid, radial hedgehog) in an eight-coil Stella Octangula array at equal dissipated power (100 kHz), with gradient audit, pitch sweep and Monte Carlo robustness (current control vs open voltage vs phase jitter)."
+authors:
+  - family-names: Costumero Burgos
+    given-names: José Luis
+    orcid: "https://orcid.org/0009-0009-6913-6954"
+repository-code: "https://github.com/jlcostumero/Tetra-Coil-Shape-Ablation"
+license: CC-BY-4.0
+date-released: "2026-12-16"
+version: "1.0.0"
+keywords:
+  - coil geometry ablation
+  - magnetic field attenuation
+  - gradient control
+  - Monte Carlo robustness
+  - Stella Octangula
+references:
+  - type: article
+    title: "TC-2026-01: Tetrahedral Coil Architecture — Stella Octangula and 64-Tetrahedron Matrix (Config. A Coaxial Vertical)"
+    date: "2026"
+    identifiers:
+      - type: doi
+        value: "10.5281/zenodo.25249330"
