@@ -257,7 +257,7 @@
   "v2a_uncentred": {
     "name": "V2-A_uncentred",
     "copper_mass_g": 424.8,
-    "min_gap_mm": 19.5,
+    "min_gap_mm": 19.14,
     "R_AC_mOhm": 134.01,
     "L_uH": 7.659,
     "Q": 35.91,

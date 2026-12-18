@@ -24,10 +24,15 @@ publication_registry:
   github_release_tag: "v1.1.0"
   github_release_id: 487015052
   github_release_pdf_asset: "paper_tc202602.pdf v2 (asset 897793671, 3387824 bytes, SHA-256 e5ccab19df9d97208f6abdb5c03df711e57bc877be7db6f6b80822d758a8d98c)"
+  github_release_tag_v3: "v1.2.0"
+  github_release_id_v3: 487158253
+  github_release_pdf_asset_v3: "paper_tc202602.pdf v3 (asset 898310583, 3418375 bytes, SHA-256 875c381f6f4ef7f621fae6c4436f15eabc18a9998304f4957f23d0134962e333)"
+  github_main_v3: "8b999a4"
   zenodo_concept_doi: "10.5281/zenodo.25338225"
   zenodo_version_dois:
     v1.0.0: "10.5281/zenodo.25338226"
     v1.1.0: null   # pendiente: Zenodo procesa el webhook de release v1.1.0
+    v1.2.0: null   # pendiente: revisión v3 (AIRR.SCIENCE Revision 3)
   zenodo_badge_url: "https://zenodo.org/badge/github/1500770263.svg"
   orcid: "0009-0009-6913-6954"
   airr_case_id: "SUB-8A9B3019D8D87539"

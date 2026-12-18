@@ -168,7 +168,23 @@ def build_v2a_uncentred_coils():
             return_mode="none", n_turns=c.n_turns, turn_pitch=0.00215,
             adj_clearance=adj_cl, n_layers=1,
         ))
-    return asm, em_coils
+    # Holgura mínima REAL del anclaje ingenuo (T-199 v4, UMO-1): se recalcula sobre
+    # las polilíneas cerradas (espira + retorno) de las bobinas EM desplazadas, NO se
+    # copia el valor 19.5 mm del assembly centrado. El desplazamiento ±q_shift acerca
+    # las bobinas de subredes opuestas y reduce la holgura a ~19.14 mm.
+    from scipy.spatial import cKDTree as _KD
+    pts_list = [np.asarray(c.pts, dtype=float) for c in em_coils]
+    trees = [_KD(p) for p in pts_list]
+    min_center_dist = float("inf")
+    for i in range(len(em_coils)):
+        for j in range(i + 1, len(em_coils)):
+            dists, _ = trees[j].query(pts_list[i], k=1)
+            d = float(np.min(dists))
+            if d < min_center_dist:
+                min_center_dist = d
+    wire_d = 2.0 * em_coils[0].wire_radius
+    min_gap_real_mm = (min_center_dist - wire_d) * 1e3
+    return asm, em_coils, min_gap_real_mm
 
 
 def build_v0b_coils():
@@ -624,10 +640,10 @@ def main():
     #     Se evalúa end-to-end en el SSOT (T-199 v3, UMO-3) con asserts de los
     #     valores verificados por el revisor externo.
     print("[EVAL] V2-A uncentred (anclaje ingenuo, sin centrado)...")
-    asm_unc, coils_unc = build_v2a_uncentred_coils()
+    asm_unc, coils_unc, gap_unc_mm = build_v2a_uncentred_coils()
     r_unc = evaluate_config("V2-A_uncentred", coils_unc, np.ones(8),
                             np.array([1.0 if c.subred == "A" else -1.0 for c in coils_unc]),
-                            B5_ah6_nT, asm_unc.total_copper_mass_g, asm_unc.min_wire_gap_mm,
+                            B5_ah6_nT, asm_unc.total_copper_mass_g, gap_unc_mm,
                             grid_pts, grid_spacing, pts_2R, pts_3R, pts_5R, pts_7R, pts_10R)
     assert abs(r_unc["B5_nT"] - 1.002) < 0.01, f"V2-A uncentred B5={r_unc['B5_nT']} no ~ 1.002 nT"
     assert abs(r_unc["B_cav_uT_sqrtW"] - 60.33) < 0.1, f"V2-A uncentred B_cav={r_unc['B_cav_uT_sqrtW']} no ~ 60.33"
@@ -635,6 +651,7 @@ def main():
     assert abs(r_unc["eff_ratio_db"] - 93.85) < 0.02, f"V2-A uncentred EffDb={r_unc['eff_ratio_db']} no ~ 93.85 dB"
     assert abs(r_unc["B10_nT"] - 0.0355) < 0.001, f"V2-A uncentred B10={r_unc['B10_nT']} no ~ 0.0355 nT"
     assert abs(r_unc["decay_exp_5_10R"] - 4.82) < 0.02, f"V2-A uncentred decay={r_unc['decay_exp_5_10R']} no ~ 4.82"
+    assert abs(gap_unc_mm - 19.14) < 0.05, f"V2-A uncentred gap real={gap_unc_mm:.3f} mm no ~ 19.14"
     print(f"    V2-A uncentred: att5={r_unc['att5_vs_ah6_dB']:.2f} dB | B5={r_unc['B5_nT']:.3f} nT | "
           f"B10={r_unc['B10_nT']:.4f} nT | B_cav={r_unc['B_cav_uT_sqrtW']:.2f} | EffDb={r_unc['eff_ratio_db']:.2f} | decay={r_unc['decay_exp_5_10R']:.2f}")
 
@@ -938,6 +955,12 @@ def write_macros(results, mc, keys, grad_audit=None, sweep_a=None, sweep_b=None,
         tex.append(f"\\newcommand{{\\tcVTwoAUncBten}}{{{u['B10_nT']}}}")
         tex.append(f"\\newcommand{{\\tcVTwoAUncEffDb}}{{{u['eff_ratio_db']}}}")
         tex.append(f"\\newcommand{{\\tcVTwoAUncDecay}}{{{u['decay_exp_5_10R']}}}")
+        # Macros dedicadas del anclaje ingenuo (T-199 v4, UMO-1): holgura REAL
+        # recalculada sobre las bobinas desplazadas (NO el 19.5 mm centrado), k_ee
+        # y B_cav propios, para que B_cav/B_5R cierre exactamente a 0.00 dB.
+        tex.append(f"\\newcommand{{\\tcVTwoAUncGap}}{{{u['min_gap_mm']}}}")
+        tex.append(f"\\newcommand{{\\tcVTwoAUncKee}}{{{u['k_ee_max']}}}")
+        tex.append(f"\\newcommand{{\\tcVTwoAUncBcav}}{{{u['B_cav_uT_sqrtW']}}}")
         tex.append("")
     # --- Macros extra: barrido de paso (pitch) para V2-A / V2-B ---
     if sweep_a:
@@ -954,12 +977,16 @@ def write_macros(results, mc, keys, grad_audit=None, sweep_a=None, sweep_b=None,
             tex.append("\\newcommand{\\tcPitchAGradPk" + suf + "}{" + str(row["grad_pk_mTm_sqrtW"]) + "}")
             tex.append("\\newcommand{\\tcPitchAAttOwn" + suf + "}{" + str(row["att5_own_dB"]) + "}")
             tex.append("\\newcommand{\\tcPitchAEffDb" + suf + "}{" + str(row["eff_ratio_db"]) + "}")
-        # Rango válido sin invasión de cavidad: pitches con r_min_cav >= 35 mm
-        # (R_EVAL). El límite superior es el primer pitch que invade la cavidad.
-        valid = [row["pitch_mm"] for row in sweep_a if row["r_min_cav_mm"] >= 35.0]
-        invalid = [row["pitch_mm"] for row in sweep_a if row["r_min_cav_mm"] < 35.0]
+        # Rango válido sin invasión de cavidad (T-199 v4, UMO-2): pitches con
+        # r_min_cav >= 35 mm (R_EVAL) Y margen de 3 mm sobre el radio protegido.
+        # El límite superior es el último pitch que cumple ambos: 2.75 mm
+        # (r_min_cav = 37.86 mm, grad_pk = 17.675 <= 17.68); a partir de 3.05 mm
+        # se viola el margen (r_min_cav = 35.31 mm) y la invasión física r < 35 mm
+        # ocurre a partir de 3.09 mm (3.30 mm: r_min_cav = 33.19 mm).
+        valid = [row["pitch_mm"] for row in sweep_a
+                 if row["r_min_cav_mm"] >= 35.0 and row["grad_pk_mTm_sqrtW"] <= 17.68]
         tex.append(f"\\newcommand{{\\tcPitchAValidLo}}{{{min(valid)}}}")
-        tex.append(f"\\newcommand{{\\tcPitchAValidHi}}{{{min(invalid)}}}")
+        tex.append(f"\\newcommand{{\\tcPitchAValidHi}}{{{max(valid)}}}")
         tex.append("")
     if sweep_b:
         tex.append("% --- Pitch sweep V2-B (att en extremos del barrido) ---")

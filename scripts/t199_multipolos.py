@@ -106,8 +106,12 @@ def multipole_tensors(polys):
         m += m_seg.sum(axis=0)
         Q += np.einsum("ni,nj->ij", r_mid, m_seg)
         O += np.einsum("ni,nj,nk->ijk", r_mid, r_mid, m_seg)
-    # Simetrizar el octupolo sobre las permutaciones de índices.
-    O = (O + np.transpose(O, (1, 0, 2)) + np.transpose(O, (2, 1, 0))) / 3.0
+    # Simetrización exacta (T-199 v4, UMO-3): el cuadrupolo se simetriza
+    # Q_sym = 0.5*(Q + Q.T) y se le quita la traza (parte trazaless de 5 comp.);
+    # el octupolo se promedia sobre las 6 permutaciones de índices y se le quita
+    # la traza (tensor completamente simétrico sin traza de 7 comp.).
+    Q = _sym_traceless(Q)
+    O = _sym_traceless(O)
     return m, Q, O
 
 
@@ -126,8 +130,35 @@ def multipole_tensors_weighted(polys, weights):
         m += m_seg.sum(axis=0)
         Q += np.einsum("ni,nj->ij", r_mid, m_seg)
         O += np.einsum("ni,nj,nk->ijk", r_mid, r_mid, m_seg)
-    O = (O + np.transpose(O, (1, 0, 2)) + np.transpose(O, (2, 1, 0))) / 3.0
+    Q = _sym_traceless(Q)
+    O = _sym_traceless(O)
     return m, Q, O
+
+
+def _sym_traceless(T):
+    """Simetriza un tensor de orden 2 o 3 sobre todas las permutaciones de índices
+    y le resta la traza (parte trazaless).
+
+    Orden 2: Q_sym = 0.5*(Q + Q.T); trazaless Q_sym - (tr(Q)/3)*I  (5 comp.).
+    Orden 3: media sobre las 6 permutaciones de itertools.permutations((0,1,2));
+    trazaless O - sum_k (tr_k(O)/5)*e_k  (7 comp.), con tr_k(O) = sum_i O[i,i,k].
+    """
+    if T.ndim == 2:
+        Ts = 0.5 * (T + T.T)
+        return Ts - (np.trace(Ts) / 3.0) * np.eye(3)
+    # Orden 3
+    from itertools import permutations
+    Os = np.zeros_like(T)
+    for p in permutations((0, 1, 2)):
+        Os += np.transpose(T, p)
+    Os /= 6.0
+    tr = np.array([np.trace(Os[:, :, k]) for k in range(3)])  # tr_k = sum_i O[i,i,k]
+    Out = Os.copy()
+    for k in range(3):
+        e_k = np.zeros(3)
+        e_k[k] = 1.0
+        Out -= (tr[k] / 5.0) * np.einsum("i,j,k->ijk", e_k, e_k, e_k)
+    return Out
 
 
 def norms(m, Q, O):
@@ -222,6 +253,15 @@ def main():
     # V2-A centrada: todo cero por la ley z_polar + 3 z_eq = 0
     assert r_v2c[1] < 1e-6 and abs(r_v2c[3]) < 1e-6, "V2-A centred no anula el cuadrupolo"
     print(f"  [OK] V2-A centred ||T_quad||_F = {r_v2c[1]:.2e} cm^3 = 0 (ley cuadrupolar)")
+    # (e) Simetrización exacta (T-199 v4, UMO-3): ||T_quad||_F tras simetrizar
+    #     Q_sym = 0.5*(Q+Q.T) y quitar traza; valores verificados por el revisor.
+    assert abs(r_v0[1] - 74.3) < 0.5, f"V0-A ||T_quad||_F={r_v0[1]:.3f} no ~ 74.3"
+    assert abs(r_v1[1] - 180.2) < 0.5, f"V1-A ||T_quad||_F={r_v1[1]:.3f} no ~ 180.2"
+    assert abs(r_v2u[1] - 164.63) < 0.1, f"V2-A uncentred ||T_quad||_F={r_v2u[1]:.3f} no ~ 164.63"
+    assert r_v2c[1] < 1e-6, "V2-A centred ||T_quad||_F no es 0"
+    assert abs(r_v2b[1] - 0.23) < 0.05, f"V2-B ||T_quad||_F={r_v2b[1]:.3f} no ~ 0.23"
+    print(f"  [OK] simetrización: V0-A {r_v0[1]:.1f} | V1-A {r_v1[1]:.1f} | "
+          f"V2-A unc {r_v2u[1]:.2f} | V2-A cen {r_v2c[1]:.2e} | V2-B {r_v2b[1]:.3f} cm^3")
 
     # --- Subtabla por bobina (z_i, A_z,i) para V2-A centrada vs sin centrar ---
     print("\n--- Subtabla por bobina V2-A: (z_i, A_z,i) centrada vs sin centrar ---")

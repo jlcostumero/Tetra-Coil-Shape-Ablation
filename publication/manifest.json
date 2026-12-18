@@ -1,8 +1,8 @@
 {
   "manifest_version": "1.0-tc2026-02",
   "study_id": "TC-2026-02",
-  "generated_at_utc": "2026-12-17T22:53:05Z",
-  "git_head_at_generation": "fd7f336bc65fb438c0e006db7c9f26f7b6063c77",
+  "generated_at_utc": "2026-12-18T00:03:46Z",
+  "git_head_at_generation": "7ce06b1b763ddedf6c019e55812dd29821e70047",
   "environment": {
     "python": "3.12.3",
     "platform": "Linux-7.0.0-44-generic-x86_64-with-glibc2.39"
@@ -46,24 +46,24 @@
       "size_bytes": 184490
     },
     "publication/metrics_macros.tex": {
-      "sha256": "ef3bb38993ee9a551ef942d79030a6ae082e5ba838d2229e4efc72d8cd980e4a",
-      "size_bytes": 8022
+      "sha256": "d227d52267963e3999cd7bc6d5bc86cf60ae7636f4a8568233a53f32c6125dd9",
+      "size_bytes": 8131
     },
     "publication/paper_tc202602.pdf": {
-      "sha256": "e5ccab19df9d97208f6abdb5c03df711e57bc877be7db6f6b80822d758a8d98c",
-      "size_bytes": 3387824
+      "sha256": "ca4dd8515d2f3d9213421546cd97313edec2fe2f5d1f5135673fed3326f81df1",
+      "size_bytes": 3424712
     },
     "publication/paper_tc202602.tex": {
-      "sha256": "d79536835dec749f427f8b3dea57d6a7ed1493900ece12deebcd65f5ab1f1a7d",
-      "size_bytes": 48201
+      "sha256": "44f4ab963e3688b5ae821dfdac7d3b1d301fc7a7607935a831560ca9354a28ba",
+      "size_bytes": 51358
     },
     "publication/references.bib": {
       "sha256": "359c576d7676bd3bee2d6f31492303fbc623523ed2bf3e48dbd945435afde4e4",
       "size_bytes": 19051
     },
     "publication/summary_metrics.json": {
-      "sha256": "5617ba45875a17f92619ae4efb89b392417be0b584a9ae7e907c2a595ae354bb",
-      "size_bytes": 24976
+      "sha256": "22ab376ac541659deebe55addead9969d7a4694218a3732e5e96f48ed03e0ae8",
+      "size_bytes": 24977
     },
     "salidas/t020_comparativa.csv": {
       "sha256": "f74d527ad2e0ec2a35bb606c90c9ef5356924dcf432d4a1a8047ee7574ca829c",
@@ -78,8 +78,8 @@
       "size_bytes": 3756
     },
     "scripts/t020_completo.py": {
-      "sha256": "7dc0bde37b3fba4e707602a59eb15c4be24e3d86838cba8b96238c6983b03c8f",
-      "size_bytes": 56117
+      "sha256": "95f8cd76c34cf466dbec8a150a6dcc2903fcdf9ac46ed2a5edf4fc302cbd587a",
+      "size_bytes": 57842
     },
     "scripts/t199_figs_extras.py": {
       "sha256": "64e670e0eeed34c54e86a2800dd796a3483e31360c3c76b888eb90ac561f2de9",

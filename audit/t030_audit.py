@@ -161,10 +161,26 @@ def audit_uncentred(sm: dict) -> list[str]:
         "eff_ratio_db": (u["eff_ratio_db"], 93.85, 0.02),
         "B10_nT": (u["B10_nT"], 0.0355, 0.001),
         "decay_exp_5_10R": (u["decay_exp_5_10R"], 4.82, 0.02),
+        "min_gap_mm": (u["min_gap_mm"], 19.14, 0.05),
+        "k_ee_max": (u["k_ee_max"], 0.00514, 0.0005),
     }
     for key, (val, ref, tol) in checks.items():
         if abs(val - ref) > tol:
             errors.append(f"v2a_uncentred.{key}={val} fuera de {ref}±{tol}")
+    # Macros dedicadas del anclaje ingenuo (T-199 v4, UMO-1): deben existir y
+    # coincidir 1:1 con el bloque v2a_uncentred del SSOT.
+    mac_path = PUB_DIR / "metrics_macros.tex"
+    if mac_path.exists():
+        tex = mac_path.read_text(encoding="utf-8")
+        macros = dict(re.findall(r"\\newcommand\{\\(\w+)\}\{([^}]+)\}", tex))
+        macro_checks = {
+            "tcVTwoAUncGap": str(u["min_gap_mm"]),
+            "tcVTwoAUncKee": str(u["k_ee_max"]),
+            "tcVTwoAUncBcav": str(u["B_cav_uT_sqrtW"]),
+        }
+        for mname, mval in macro_checks.items():
+            if macros.get(mname) != mval:
+                errors.append(f"Macro \\{mname} desincronizada: tex='{macros.get(mname)}' vs json='{mval}'")
     return errors
 
 
